@@ -142,6 +142,7 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:8px 18px 30px}
    吉祥物（SVG 线条卡通，可交互表情，禁止 emoji）
    ============================================================ */
 .mascot-wrap{position:relative;flex:none;width:96px;height:96px}
+#dressHat{fill:var(--card)}
 #mascot{width:100%;height:100%;cursor:pointer;display:block;transition:transform .25s var(--ease-pop);filter:drop-shadow(0 6px 10px var(--shadow))}
 #mascot:hover{transform:scale(1.08) rotate(-3deg)}
 #mascot:active{transform:scale(.94)}
@@ -379,6 +380,35 @@ main{flex:1;width:100%;max-width:1240px;margin:0 auto;padding:8px 18px 30px}
 .chat-send:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.14)}
 .chat-send svg{width:19px;height:19px}
 .chat-send.busy{opacity:.55;pointer-events:none}
+
+/* ---------- 新吉祥物细节 ---------- */
+.ms-ear-inner{fill:var(--accent);opacity:.3}
+.ms-nose{fill:var(--text);opacity:.82}
+.ms-eye-dot{fill:#fff}
+
+/* ---------- 装扮面板 ---------- */
+.dress-preview{display:flex;align-items:center;gap:14px;padding:12px 14px;border:2px dashed var(--line2);border-radius:18px;background:color-mix(in srgb,var(--accent) 7%,var(--panel));margin-bottom:12px}
+.dp-avatar{width:78px;height:78px;flex:none}
+.dp-avatar svg{width:100%;height:100%}
+.dp-info{min-width:0;flex:1}
+.dp-title{display:block;font-size:13.5px;font-weight:900}
+.dp-desc{display:block;margin-top:4px;font-size:11px;color:var(--text2);font-weight:600;line-height:1.5}
+.dp-actions{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
+.dress-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.dress-tab{border:2px solid var(--line);background:var(--card);color:var(--text2);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;cursor:pointer;transition:all .15s}
+.dress-tab:hover{border-color:var(--accent)}
+.dress-tab.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,var(--card));color:var(--text)}
+.dress-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px}
+.dress-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 4px 8px;border:2px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;transition:transform .15s var(--ease-pop),border-color .15s,background .15s}
+.dress-tile:hover{transform:translateY(-2px);border-color:var(--accent)}
+.dress-tile .dt-ico{width:34px;height:34px;display:grid;place-items:center;color:var(--text2)}
+.dress-tile .dt-ico svg{width:26px;height:26px}
+.dress-tile .dt-name{font-size:10.5px;font-weight:800;color:var(--text2);line-height:1.2;text-align:center}
+.dress-tile.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card));box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.dress-tile.active .dt-ico{color:var(--accent)}
+.dress-tile.active .dt-name{color:var(--text)}
+.dress-tile.locked{opacity:.5;cursor:not-allowed}
+.dress-tile.locked:hover{transform:none;border-color:var(--line)}
 </style>
 <style>
 /* ============================================================
@@ -856,33 +886,35 @@ input[type=range]:disabled{opacity:.45;pointer-events:none}
       <div class="mascot-wrap">
         <button id="mascot" class="mascot" aria-label="助手" title="点我">
           <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <g class="ms-halo" opacity=".45">
-              <circle cx="60" cy="62" r="50" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="3 9"/>
+            <g class="ms-halo" opacity=".35">
+              <circle cx="60" cy="64" r="53" stroke="var(--accent2)" stroke-width="2" stroke-dasharray="3 9"/>
             </g>
-            <circle class="ms-ear" cx="32" cy="30" r="12"/>
-            <circle class="ms-ear" cx="88" cy="30" r="12"/>
-            <circle class="ms-body" cx="60" cy="62" r="45"/>
-            <circle class="ms-inner" cx="60" cy="62" r="36"/>
-            <ellipse class="ms-cheek" cx="31" cy="68" rx="9" ry="5.5"/>
-            <ellipse class="ms-cheek" cx="89" cy="68" rx="9" ry="5.5"/>
-            <ellipse cx="60" cy="63" rx="3.4" ry="2.4" fill="var(--accent)" opacity=".8"/>
+            <g id="dressBack" stroke="var(--line2)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+            <circle class="ms-ear" cx="28" cy="32" r="14.5"/>
+            <circle class="ms-ear-inner" cx="28" cy="32" r="7.6"/>
+            <circle class="ms-ear" cx="92" cy="32" r="14.5"/>
+            <circle class="ms-ear-inner" cx="92" cy="32" r="7.6"/>
+            <circle class="ms-body" cx="60" cy="64" r="42"/>
+            <ellipse class="ms-cheek" cx="31" cy="76" rx="9.5" ry="6"/>
+            <ellipse class="ms-cheek" cx="89" cy="76" rx="9.5" ry="6"/>
             <g class="ms-group-open">
-              <circle class="ms-eye ms-eye-l" cx="45" cy="55" r="5"/>
-              <circle class="ms-eye ms-eye-r" cx="75" cy="55" r="5"/>
-              <path class="ms-brow" d="M38 44q7 -5 14 0M68 44q7 -5 14 0"/>
+              <ellipse class="ms-eye ms-eye-l" cx="45" cy="62" rx="4.7" ry="5.9"/>
+              <circle class="ms-eye-dot" cx="46.6" cy="59.9" r="1.7"/>
+              <ellipse class="ms-eye ms-eye-r" cx="75" cy="62" rx="4.7" ry="5.9"/>
+              <circle class="ms-eye-dot" cx="76.6" cy="59.9" r="1.7"/>
             </g>
             <g class="ms-group-wink">
-              <path class="ms-eye-line" d="M40 57q5 -5 10 0"/>
-              <circle class="ms-eye" cx="75" cy="56" r="5"/>
-              <path class="ms-brow" d="M38 44q7 -5 14 0M68 44q7 -5 14 0"/>
+              <path class="ms-eye-line" d="M40 63q5 -5 10 0"/>
+              <ellipse class="ms-eye" cx="75" cy="62" rx="4.7" ry="5.9"/>
+              <circle class="ms-eye-dot" cx="76.6" cy="59.9" r="1.7"/>
             </g>
-            <path class="ms-mouth ms-mouth-smile" d="M47 73q13 10 26 0"/>
-            <path class="ms-mouth-open ms-mouth-fill" d="M48 70q12 15 24 0z"/>
-            <path class="ms-mouth-sad ms-mouth" d="M48 79q12 -10 24 0"/>
-            <path class="ms-sparkle" d="M18 22l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2 2-5.5z"/>
-            <path class="ms-sparkle" d="M100 22l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6 1.6-4.4z"/>
-            <path class="ms-sparkle" d="M96 90l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4 1.4-3.8z"/>
-            <g id="dressBack" stroke="var(--line2)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+            <ellipse class="ms-nose" cx="60" cy="70" rx="3.7" ry="2.8"/>
+            <path class="ms-mouth ms-mouth-smile" d="M54 78.5q6 4.8 12 0"/>
+            <path class="ms-mouth-open ms-mouth-fill" d="M53 76.5q7 10 14 0z"/>
+            <path class="ms-mouth-sad ms-mouth" d="M55 82q5 -4 10 0"/>
+            <path class="ms-sparkle" d="M7 40l1.4 3.7 3.7 1.4-3.7 1.4L7 50.2l-1.4-3.7-3.7-1.4 3.7-1.4Z"/>
+            <path class="ms-sparkle" d="M110 34l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3-3.3-1.2 3.3-1.2Z"/>
+            <path class="ms-sparkle" d="M103 88l1.2 3.2 3.2 1.2-3.2 1.2-1.2 3.2-1.2-3.2-3.2-1.2 3.2-1.2Z"/>
             <g id="dressHat" stroke="var(--line2)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
             <g id="dressFace" stroke="var(--accent)" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
           </svg>
@@ -1433,30 +1465,48 @@ function applyLayout(id){
 /* ---------------- 装扮系统 ---------------- */
 const DRESS_ITEMS = {
   hat: [
-    { id:"none",  name:"无",    svg:null },
-    { id:"cap",   name:"棒球帽", svg:'<path d="M4 15c0-5 3.5-8.5 8-8.5s8 3.5 8 8.5Z"/><path d="M3 15h18"/><path d="M4 15c-2 .5-3 1.5-3 3h6"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/>' },
-    { id:"crown", name:"小皇冠", svg:'<path d="M4 17V9l3.5 4L12 7l4.5 6L20 9v8Z"/><circle cx="4" cy="8" r="1.2" fill="currentColor"/><circle cx="20" cy="8" r="1.2" fill="currentColor"/><circle cx="12" cy="6" r="1.2" fill="currentColor"/>' },
-    { id:"hat-star", name:"星星帽", svg:'<path d="M5 16c0-5 3-9 7-9s7 4 7 9Z"/><path d="M5 16h14"/><path d="M12 5l.8 2.2 2.3.2-1.8 1.5.6 2.3-1.9-1.2-1.9 1.2.6-2.3-1.8-1.5 2.3-.2Z" fill="currentColor"/>' }
+    { id:"none", name:"不戴", svg:null, free:true },
+    { id:"cap", name:"渔夫帽", free:true, svg:'<path d="M4.8 14.4c0-4.2 3.2-7.6 7.2-7.6s7.2 3.4 7.2 7.6Z"/><path d="M2.4 14.4c0 2 4.3 3.1 9.6 3.1s9.6-1.1 9.6-3.1"/><path d="M6 9.2c1.4-1.6 3.5-2.4 6-2.4"/>' },
+    { id:"beret", name:"贝雷帽", free:true, svg:'<path d="M4.4 14.2c0-4.9 3.4-8 7.6-8s7.6 3.1 7.6 8Z"/><path d="M4.4 14.2c3.9 1.6 11.3 1.6 15.2 0"/><path d="M12 6.2V4.6"/>' },
+    { id:"bow", name:"蝴蝶结", free:true, svg:'<path d="M12 11.4 6.4 7.8a1.9 1.9 0 0 0-2.9 1.7v4.4a1.9 1.9 0 0 0 2.9 1.7L12 11.4Z"/><path d="M12 11.4l5.6-3.6a1.9 1.9 0 0 1 2.9 1.7v4.4a1.9 1.9 0 0 1-2.9 1.7L12 11.4Z"/><circle cx="12" cy="11.4" r="1.5"/>' },
+    { id:"crown", name:"小皇冠", svg:'<path d="M4 16.2V8.6l3.7 4.1L12 6.6l4.3 6.1L20 8.6v7.6Z"/><circle cx="4" cy="8.2" r="1.2" fill="currentColor"/><circle cx="20" cy="8.2" r="1.2" fill="currentColor"/><circle cx="12" cy="5.9" r="1.2" fill="currentColor"/>' },
+    { id:"hat-star", name:"星星帽", svg:'<path d="M5 15.6c0-4.9 3.1-8.6 7-8.6s7 3.7 7 8.6Z"/><path d="M5 15.6h14"/><path d="M12 6.4l.9 2.3 2.4.2-1.9 1.6.6 2.4-2-1.3-2 1.3.6-2.4-1.9-1.6 2.4-.2Z" fill="currentColor"/>' },
+    { id:"wreath", name:"花环", svg:'<path d="M3.6 15.4c.6-5.4 4-9.2 8.4-9.2s7.8 3.8 8.4 9.2"/><circle cx="4.4" cy="12.6" r="1.4" fill="currentColor" opacity=".55"/><circle cx="6" cy="9" r="1.5" fill="currentColor" opacity=".55"/><circle cx="9" cy="6.8" r="1.6" fill="currentColor" opacity=".55"/><circle cx="12" cy="6" r="1.6" fill="currentColor" opacity=".55"/><circle cx="15" cy="6.8" r="1.6" fill="currentColor" opacity=".55"/><circle cx="18" cy="9" r="1.5" fill="currentColor" opacity=".55"/><circle cx="19.6" cy="12.6" r="1.4" fill="currentColor" opacity=".55"/>' }
   ],
   face: [
-    { id:"none",   name:"无",    svg:null },
-    { id:"blush",  name:"腮红",  svg:'<ellipse cx="6" cy="13" rx="2.5" ry="1.5" fill="currentColor" opacity=".5"/><ellipse cx="18" cy="13" rx="2.5" ry="1.5" fill="currentColor" opacity=".5"/>' },
-    { id:"glasses",name:"眼镜",  svg:'<circle cx="7.5" cy="10" r="3.8"/><circle cx="16.5" cy="10" r="3.8"/><path d="M11.3 10h1.4"/><path d="M3.7 9L2.5 8M20.3 9L21.5 8"/>' },
-    { id:"star-eye", name:"星星眼", svg:'<path d="M7 7l.9 2.3 2.4.2-1.9 1.6.6 2.4-2-1.3-2 1.3.6-2.4-1.9-1.6 2.4-.2Z" fill="currentColor"/><path d="M17 7l.9 2.3 2.4.2-1.9 1.6.6 2.4-2-1.3-2 1.3.6-2.4-1.9-1.6 2.4-.2Z" fill="currentColor"/>' }
+    { id:"none", name:"素颜", svg:null, free:true },
+    { id:"blush", name:"小雀斑", free:true, svg:'<circle cx="3.2" cy="19.2" r=".75" fill="currentColor"/><circle cx="4.8" cy="20.8" r=".7" fill="currentColor"/><circle cx="2.2" cy="21.4" r=".6" fill="currentColor"/><circle cx="20.8" cy="19.2" r=".75" fill="currentColor"/><circle cx="19.2" cy="20.8" r=".7" fill="currentColor"/><circle cx="21.8" cy="21.4" r=".6" fill="currentColor"/>' },
+    { id:"glasses", name:"圆眼镜", free:true, svg:'<circle cx="6" cy="12" r="3.6"/><circle cx="18" cy="12" r="3.6"/><path d="M9.6 12h4.8"/><path d="M2.4 11.2 1 10.4M21.6 11.2 23 10.4"/>' },
+    { id:"whisker", name:"小胡须", free:true, svg:'<path d="M1 10.8h3.6M.8 13.2h3.8M1.2 15.6h3.2M23 10.8h-3.6M23.2 13.2h-3.8M22.8 15.6h-3.2"/>' },
+    { id:"star-eye", name:"星星眼", svg:'<path d="M6 7.4l1.1 2.9 3.1.2-2.4 2 .8 3-2.6-1.6-2.6 1.6.8-3-2.4-2 3.1-.2Z" fill="currentColor"/><path d="M18 7.4l1.1 2.9 3.1.2-2.4 2 .8 3-2.6-1.6-2.6 1.6.8-3-2.4-2 3.1-.2Z" fill="currentColor"/>' },
+    { id:"monocle", name:"单片镜", svg:'<circle cx="18" cy="12" r="4.3"/><path d="M21.7 13.6c1.1 1.7 1.5 3.6 1.2 5.6"/>' }
   ],
   back: [
-    { id:"none",  name:"无",    svg:null },
-    { id:"wings", name:"小翅膀", svg:'<path d="M3 14c-1.5-1.5-2-4-.5-6 1.5-.5 3 .5 4 1.5"/><path d="M3.5 16c-1-1-1.5-2.5-.5-4"/><path d="M21 14c1.5-1.5 2-4 .5-6-1.5-.5-3 .5-4 1.5"/><path d="M20.5 16c1-1 1.5-2.5.5-4"/>' },
-    { id:"bag",   name:"小背包", svg:'<rect x="7.5" y="10" width="9" height="9" rx="2.5"/><path d="M9.5 10V8.5a2.5 2.5 0 0 1 5 0V10"/><path d="M12 13v2"/><circle cx="12" cy="13.5" r=".6" fill="currentColor"/>' },
-    { id:"cloak", name:"小披风", svg:'<path d="M4 11c0 6 3 10 8 10s8-4 8-10l-2.5-2-5.5 2.5L6.5 9Z"/><path d="M9 12c0 3 1.5 5 3 5s3-2 3-5"/>' }
+    { id:"none", name:"无", svg:null, free:true },
+    { id:"sparkles", name:"小星星", free:true, icon:'<path d="M6 4l1 2.6 2.6 1-2.6 1L6 11.2 5 8.6 2.4 7.6 5 6.6Z" fill="currentColor" opacity=".85"/><path d="M17 12.4l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8Z" fill="currentColor" opacity=".6"/>', svg:'<path d="M2.4 6l.5 1.4 1.4.5-1.4.5-.5 1.4-.5-1.4-1.4-.5 1.4-.5Z" fill="currentColor" opacity=".85"/><path d="M21.6 8.8l.45 1.25 1.25.45-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45Z" fill="currentColor" opacity=".65"/><path d="M20.8 18.6l.4 1.1 1.1.4-1.1.4-.4 1.1-.4-1.1-1.1-.4 1.1-.4Z" fill="currentColor" opacity=".5"/>' },
+    { id:"wings", name:"小翅膀", icon:'<path d="M11 8c-2-2.4-5-3.6-6.6-2.2-1.4 1.2-.4 3.8 1.8 5.2 1.2.8 2.6 1.2 3.8 1.2"/><path d="M13 8c2-2.4 5-3.6 6.6-2.2 1.4 1.2.4 3.8-1.8 5.2-1.2.8-2.6 1.2-3.8 1.2"/>', svg:'<path d="M4.8 10.4c-1.2-1.6-3-2.6-4-1.6-.8.8-.4 2.4 1 3.6.8.6 1.8 1 2.6 1"/><path d="M4.4 13.2c-1-.4-2-.4-2.6.4"/><path d="M19.2 10.4c1.2-1.6 3-2.6 4-1.6.8.8.4 2.4-1 3.6-.8.6-1.8 1-2.6 1"/><path d="M19.6 13.2c1-.4 2-.4 2.6.4"/>' },
+    { id:"cloak", name:"小披风", icon:'<path d="M8 5c-1.6 3-2 6.4-.6 8.2 1.4 1.8 7.8 1.8 9.2 0 1.4-1.8 1-5.2-.6-8.2"/><path d="M10 8.4c-.4 2-.2 3.6.4 4.6M14 8.4c.4 2 .2 3.6-.4 4.6"/>', svg:'<path d="M6.2 19c-1.2 1.6-1.4 3.4.2 4.4 1.9 1.2 9.5 1.2 11.4 0 1.6-1 1.4-2.8.2-4.4"/><path d="M9 19.6c-.4 1.4-.2 2.4.6 3.2M15 19.6c.4 1.4.2 2.4-.6 3.2"/>' }
   ]
 };
+function isDressUnlocked(cat, item){
+  return !!item && (item.free === true || state.unlocked[cat].includes(item.id));
+}
+function ensureFreeDress(){
+  let changed = false;
+  ["hat","face","back"].forEach(cat => {
+    DRESS_ITEMS[cat].forEach(item => {
+      if (item.free && !state.unlocked[cat].includes(item.id)) { state.unlocked[cat].push(item.id); changed = true; }
+    });
+  });
+  if (changed) saveState();
+}
 /* 隐藏成就：解锁条件写在代码里但不展示给用户 */
 const ACHIEVEMENTS = [
   { key:"hat-star",  cat:"hat",  check:s => s.searches >= 20 },
-  { key:"hat-crown",  cat:"hat",  check:s => s.shortcuts >= 10 },
+  { key:"crown",  cat:"hat",  check:s => s.shortcuts >= 10 },
+  { key:"wreath", cat:"hat",  check:s => s.searches + s.shortcuts >= 40 },
   { key:"face-star-eye", cat:"face", check:s => s.chats >= 10 },
-  { key:"face-glasses",  cat:"face", check:s => s.themes >= 8 },
+  { key:"face-monocle",  cat:"face", check:s => s.themes >= 12 },
   { key:"back-wings",  cat:"back", check:s => s.searches + s.chats >= 30 },
   { key:"back-cloak",  cat:"back", check:s => s.shortcuts + s.themes >= 15 }
 ];
@@ -1477,9 +1527,9 @@ function statInc(kind){
 }
 function renderDress(){
   const pos = {
-    hat:  { x:34, y:2,  w:52, h:52 },
-    face: { x:38, y:38, w:44, h:44 },
-    back: { x:28, y:14, w:64, h:64 }
+    hat:  { x:8, y:0,  w:104, h:58, sw:0.7 },
+    face: { x:30, y:44, w:60, h:36, sw:1.1 },
+    back: { x:0, y:0, w:120, h:120, sw:0.55 }
   };
   ["hat","face","back"].forEach(cat => {
     const g = document.getElementById("dress" + cat[0].toUpperCase() + cat.slice(1));
@@ -1488,7 +1538,7 @@ function renderDress(){
     const item = DRESS_ITEMS[cat].find(x => x.id === (state.dress[cat] || "none"));
     if (item && item.svg) {
       const p = pos[cat];
-      g.innerHTML = '<svg viewBox="0 0 24 24" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="none" stroke="inherit" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + item.svg + '</svg>';
+      g.innerHTML = '<svg viewBox="0 0 24 24" x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h + '" fill="none" stroke="inherit" stroke-width="' + (p.sw || 2) + '" stroke-linecap="round" stroke-linejoin="round">' + (item.icon || item.svg) + '</svg>';
     }
   });
 }
@@ -2518,33 +2568,116 @@ function renderAppearanceTab(body){
   layBlock.appendChild(layGrid);
   body.appendChild(layBlock);
   /* 装扮系统 */
-  const dressBlock = setBlock("小助手装扮（部分配饰需要达成隐藏条件解锁）", "star");
-  ["hat","face","back"].forEach(cat => {
-    const catRow = document.createElement("div");
-    catRow.style.cssText = "display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap";
-    const catLabel = document.createElement("span");
-    catLabel.style.cssText = "font-size:12px;font-weight:800;color:var(--text2);min-width:48px";
-    catLabel.textContent = cat === "hat" ? "帽子" : cat === "face" ? "面部" : "背饰";
-    catRow.appendChild(catLabel);
-    DRESS_ITEMS[cat].forEach(item => {
-      const unlocked = state.unlocked[cat].includes(item.id);
-      const chip = document.createElement("button");
-      chip.className = "btn sm" + (state.dress[cat] === item.id ? " primary" : "");
-      chip.style.cssText = "opacity:" + (unlocked ? "1" : ".45") + ";cursor:" + (unlocked ? "pointer" : "not-allowed");
-      chip.textContent = unlocked ? item.name : "???";
-      chip.addEventListener("click", () => {
-        if (!unlocked) { toast("还未解锁", "err", "warning"); return; }
-        state.dress[cat] = item.id;
+  const dressBlock = setBlock("小助手装扮 · 藏好你的咕咕", "star");
+  const dressWrap = document.createElement("div");
+  dressWrap.className = "dress";
+  dressWrap.innerHTML = [
+    '<div class="dress-preview">',
+      '<div class="dp-avatar" id="dressPreview"></div>',
+      '<div class="dp-info">',
+        '<b class="dp-title" id="dressTitle">清爽原装</b>',
+        '<span class="dp-desc" id="dressDesc">换装会立刻保存 随时可以反悔</span>',
+        '<div class="dp-actions">',
+          '<button class="btn sm" type="button" id="dressRandom">随机搭配</button>',
+          '<button class="btn sm" type="button" id="dressReset">全部卸下</button>',
+        '</div>',
+      '</div>',
+    '</div>',
+    '<div class="dress-tabs" id="dressTabs"></div>',
+    '<div class="dress-grid" id="dressGrid"></div>'
+  ].join("");
+  dressBlock.appendChild(dressWrap);
+
+  const dressTabMeta = [
+    { key: "hat", name: "帽子" },
+    { key: "face", name: "面部" },
+    { key: "back", name: "背饰" }
+  ];
+  let dressTab = "hat";
+  const dpPreview = dressWrap.querySelector("#dressPreview");
+  const dpTitle = dressWrap.querySelector("#dressTitle");
+  const dpDesc = dressWrap.querySelector("#dressDesc");
+  const dressTabs = dressWrap.querySelector("#dressTabs");
+  const dressGrid = dressWrap.querySelector("#dressGrid");
+
+  function lookName(){
+    const names = ["hat","face","back"]
+      .map(c => (DRESS_ITEMS[c].find(x => x.id === state.dress[c]) || {}).name)
+      .filter(n => n && n !== "不戴" && n !== "素颜" && n !== "无");
+    return names.length ? names.join(" · ") : "清爽原装";
+  }
+  function syncDressPreview(){
+    const src = document.querySelector("#mascot > svg");
+    if (src && dpPreview) {
+      const clone = src.cloneNode(true);
+      clone.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+      dpPreview.innerHTML = "";
+      dpPreview.appendChild(clone);
+    }
+    dpTitle.textContent = lookName();
+    dpDesc.textContent = state.dress.hat === "none" && state.dress.face === "none" && state.dress.back === "none"
+      ? "换装会立刻保存 随时可以反悔"
+      : "点下面的小格子继续搭配 随时可以反悔";
+  }
+  function renderDressTabs(){
+    dressTabs.innerHTML = "";
+    dressTabMeta.forEach(t => {
+      const total = DRESS_ITEMS[t.key].length;
+      const unlockedCount = DRESS_ITEMS[t.key].filter(x => isDressUnlocked(t.key, x)).length;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "dress-tab" + (dressTab === t.key ? " active" : "");
+      btn.textContent = t.name + " " + unlockedCount + "/" + total;
+      btn.addEventListener("click", () => { dressTab = t.key; renderDressTabs(); renderDressGrid(); });
+      dressTabs.appendChild(btn);
+    });
+  }
+  function renderDressGrid(){
+    dressGrid.innerHTML = "";
+    DRESS_ITEMS[dressTab].forEach(item => {
+      const unlocked = isDressUnlocked(dressTab, item);
+      const tile = document.createElement("button");
+      tile.type = "button";
+      tile.className = "dress-tile" + (state.dress[dressTab] === item.id ? " active" : "") + (unlocked ? "" : " locked");
+      const art = (item.icon || item.svg)
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + (item.icon || item.svg) + '</svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.4"/><path d="M6.2 17.8 17.8 6.2"/></svg>';
+      tile.innerHTML = '<span class="dt-ico">' + art + '</span><span class="dt-name">' + (unlocked ? item.name : "未解锁") + '</span>';
+      tile.addEventListener("click", () => {
+        if (!unlocked) { toast("达成隐藏条件后自动解锁", "warn", "shield"); return; }
+        state.dress[dressTab] = item.id;
         saveState();
         renderDress();
-        dressBlock.querySelectorAll(".btn.sm").forEach(c => c.classList.remove("primary"));
-        chip.classList.add("primary");
-        toast("已穿戴：" + item.name, "ok", "check");
+        syncDressPreview();
+        renderDressGrid();
+        toast(item.id === "none" ? "已恢复原样" : "已换上：" + item.name, "ok", "check");
       });
-      catRow.appendChild(chip);
+      dressGrid.appendChild(tile);
     });
-    dressBlock.appendChild(catRow);
+  }
+  dressWrap.querySelector("#dressRandom").addEventListener("click", () => {
+    ["hat","face","back"].forEach(cat => {
+      const pool = DRESS_ITEMS[cat].filter(x => isDressUnlocked(cat, x));
+      state.dress[cat] = pool[Math.floor(Math.random() * pool.length)].id;
+    });
+    saveState();
+    renderDress();
+    syncDressPreview();
+    renderDressTabs();
+    renderDressGrid();
+    toast("换了个新造型", "ok", "sparkle");
   });
+  dressWrap.querySelector("#dressReset").addEventListener("click", () => {
+    state.dress = { hat: "none", face: "none", back: "none" };
+    saveState();
+    renderDress();
+    syncDressPreview();
+    renderDressGrid();
+    toast("已全部卸下", "ok", "check");
+  });
+  renderDressTabs();
+  renderDressGrid();
+  syncDressPreview();
   body.appendChild(dressBlock);
   /* 时间组件设置 */
   const clockBlock = setBlock("时间组件", "clock");
@@ -4699,6 +4832,7 @@ function renderAll(){
 }
 function init(){
   loadState();
+  ensureFreeDress();
   renderAll();
   bindSearch();
   bindMascot();
