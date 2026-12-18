@@ -622,7 +622,8 @@ main{width:100%;max-width:888px;flex:1;margin:0 auto;padding:clamp(46px,calc(23s
 .pet-flares{position:absolute;right:-1%;top:11%;width:20%;animation:twinkle 3.7s ease-in-out infinite}
 .gg-bear{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 5px 4px #76527125)}
 .gg-pose,.gg-head,.gg-look,.gg-eye,.gg-blink,.gg-ear,.gg-paw,.gg-bear [data-part]{transform-box:fill-box;transform-origin:center}
-#mascot [data-worn="cloak"]{transform-origin:center top;transform:scaleY(.77)}
+#mascot .gg-bear{pointer-events:none}
+#mascot [data-worn="cloak"]{transform-origin:center top;transform:scaleY(.64)}
 .gg-pose{transform-origin:50% 97%;animation:ggBreathe 4.6s ease-in-out infinite}
 .gg-head{transform-origin:50% 83%;transition:transform .38s var(--ease-pop)}
 .gg-look{transition:transform .33s var(--ease-soft)}
@@ -848,7 +849,7 @@ body[data-layout="zen"] .card-front{background:var(--card)}
  body[data-layout="split"] .time-stage{align-items:flex-start;padding-bottom:30px}
  body[data-layout="split"] .clock-chip{font-size:70px}
  body[data-layout="split"] .with-seconds{font-size:53px}
- body[data-layout="split"] .mascot-wrap{--mascot-width:126px;right:0}
+ body[data-layout="split"] .mascot-wrap{--mascot-width:126px}
  body[data-layout="split"] .date-chip{font-size:14px;gap:6px;letter-spacing:0}
  body[data-layout="split"] .grid-wrap{margin:0;width:100%}
  body[data-layout="split"] .key-hint{display:none}
@@ -860,7 +861,7 @@ body[data-layout="zen"] .card-front{background:var(--card)}
 }
 @media(max-width:960px){
  main,body[data-layout="left"] main{padding-inline:24px}
- .mascot-wrap{--mascot-width:148px;right:2%}
+ .mascot-wrap{--mascot-width:148px;right:max(12px,2%)}
  .date-chip{font-size:16px}
  .clock-chip.with-seconds{font-size:67px}
  .card-more,.card.touch .card-more{top:4px;right:4px;width:23px;height:23px}
@@ -878,7 +879,7 @@ body[data-layout="zen"] .card-front{background:var(--card)}
  .clock-chip.with-seconds{font-size:clamp(45px,10.8vw,71px)}
  .date-chip{font-size:15px;gap:7px;letter-spacing:0}
  .date-chip svg{width:22px;height:22px}
- .mascot-wrap,body[data-layout="topbar"] .mascot-wrap{--mascot-width:124px;right:0}
+ .mascot-wrap,body[data-layout="topbar"] .mascot-wrap{--mascot-width:124px}
  .searchbar,body[data-layout="hero"] .searchbar{padding:7px 8px 7px 10px;gap:9px;min-height:62px}
  .engine-chip{padding:7px 5px;gap:6px;font-size:14px}
  .engine-chip .chip-ico{width:23px;height:23px}
@@ -932,7 +933,7 @@ body[data-layout="zen"] .card-front{background:var(--card)}
  .time-stage,body[data-layout] .time-stage{align-items:flex-start;padding:0 0 28px 3%}
  .clock-chip,body[data-layout] .clock-chip{font-size:clamp(63px,17vw,88px)}
  body[data-layout] .clock-chip.with-seconds{font-size:clamp(43px,11.6vw,60px)}
- body[data-layout] .mascot-wrap{--mascot-width:min(30vw,122px);right:0}
+ body[data-layout] .mascot-wrap{--mascot-width:min(30vw,122px)}
  .date-chip{gap:5px;font-size:clamp(12px,3.55vw,15px);margin-top:6px}
  .date-chip i{margin:0;width:3px;height:3px}
  .date-chip svg{width:19px;height:19px}
@@ -1722,7 +1723,8 @@ const ggParts = {
 };
 function petArt(home){
  const paw=bothSides(`<g class="gg-paw"><ellipse cx="55" cy="148" rx="18.3" ry="15" fill="url(#gg-fur)" stroke="#ab7571" stroke-width="2.7"/><path d="M45 155l.8-4m7 7 .3-5" stroke="#db9d90" stroke-width="2.2"/></g>`);
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 ${home?168:206}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="gg-bear">
+ // 首页以下巴（y=151）对齐搜索框，爪尖（y=163）伸出画布搭在边框上，按钮热区留在框外。
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 ${home?151:206}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="gg-bear">
  <g class="gg-pose"><g data-part="back"></g>
  ${home?'':`<ellipse cx="100" cy="160" rx="47" ry="36" fill="url(#gg-fur)" stroke="#a27471" stroke-width="3"/><ellipse cx="100" cy="171" rx="26" ry="19" fill="#ffdbbf"/>${bothSides('<ellipse cx="66" cy="179" rx="19" ry="20" fill="url(#gg-fur)" stroke="#ae7772" stroke-width="3"/><ellipse cx="66" cy="182" rx="9" ry="7" fill="#ffb1a4"/><g fill="#ffb1a4"><circle cx="57" cy="174" r="2.5"/><circle cx="65" cy="170" r="3"/><circle cx="73" cy="174" r="2.5"/></g>')}`}
  <g class="gg-head">${bothSides(`<g class="gg-ear"><circle cx="51" cy="59" r="23.5" fill="url(#gg-fur)" stroke="#986562" stroke-width="3.2"/><circle cx="51" cy="60" r="14.7" fill="url(#gg-ear)"/><path d="M35 54q3-10 12-11" stroke="white" stroke-width="4"/></g>`)}
