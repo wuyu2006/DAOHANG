@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=5.0">
 <meta name="theme-color" content="#689fe8">
-<title>咕咕导航</title>
+<title>航标</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%20fill%3D%22none%22%20color%3D%22%23fff%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%232171d8%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%2217.4%22%20stroke%3D%22currentColor%22%20stroke-width%3D%222.5%22%20opacity%3D%22.76%22%20stroke-dasharray%3D%2221%2012%2044%2011%2022%22%20transform%3D%22rotate(-78%2022%2022)%22%2F%3E%3Cpath%20d%3D%22M36.2%206.8%2025.7%2026.4%207.8%2037.2l10.4-19.5Z%22%20fill%3D%22currentColor%22%2F%3E%3Cpath%20d%3D%22M22%2022%207.8%2037.2l10.4-19.5Z%22%20fill%3D%22%234289ee%22%20opacity%3D%22.63%22%2F%3E%3Ccircle%20cx%3D%2222%22%20cy%3D%2222%22%20r%3D%222.3%22%20fill%3D%22%232872d9%22%2F%3E%3C%2Fsvg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -580,7 +581,7 @@ main{width:100%;max-width:888px;flex:1;margin:0 auto;padding:clamp(46px,calc(23s
 .date-chip i{width:4px;height:4px;border-radius:50%;margin:0 3px;background:#fffd}
 .date-chip svg{width:27px;height:27px;filter:drop-shadow(0 2px 3px #4882ca40)}
 .evening .day-icon,.date-chip:not(.evening) .night-icon{display:none}
-.mascot-wrap{--mascot-width:clamp(162px,13.1vw,198px);position:absolute;right:3.2%;bottom:0;width:calc(var(--mascot-width) * .75);z-index:2;pointer-events:none}
+.mascot-wrap{--mascot-width:clamp(162px,13.1vw,198px);position:absolute;right:3.2%;bottom:0;width:calc(var(--mascot-width) * var(--pet-scale,.75));z-index:2;pointer-events:none}
 #mascot{display:block;width:100%;pointer-events:auto;transition:transform .32s var(--ease-pop);transform-origin:50% 100%;-webkit-user-select:none;user-select:none}
 #mascot:hover{transform:scale(1.035)}
 #mascot:active{transform:scale(.96)}
@@ -1458,20 +1459,210 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
   .prefs.m.wide{background:var(--bg2)}
 }
 @supports not (mask-composite:exclude){.prefs::after{display:none}}
-</style></head>
+</style><style>
+.shortcut-icons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.shortcut-icons label{position:relative;cursor:pointer}
+.shortcut-icons input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.shortcut-icons span{display:flex;justify-content:center;align-items:center;height:40px;border:1px solid var(--line);background:var(--card);color:var(--text2);border-radius:12px;font-size:12px;font-weight:600}
+.shortcut-icons label:hover span{color:var(--accent);border-color:currentColor}
+.shortcut-icons input:checked+span{background:var(--button);color:var(--onbutton);border-color:transparent}
+.shortcut-icons input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:460px){.shortcut-icons{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}}
+</style>
+<style>
+/* 戴上衣橱里的胡须时隐藏狸花猫自身的胡须，避免两层线条重叠。 */
+.gg-bear.extra-whiskers .tabby-lines{display:none}
+.gg-bear[data-species=cat]{filter:drop-shadow(0 5px 4px #34496a2c)}
+.gg-bear[data-species=shiba]{filter:drop-shadow(0 5px 4px #85492129)}
+.gg-bear[data-species=rabbit]{filter:drop-shadow(0 5px 4px #503b7525)}
+/* 子控件使用自己的圆角曲率，避免继承外层大面板的位移图。 */
+:where(.searchbar,.card-front,.prefs.m,.prefs .lens-control,.glass-demo-lens){--optic-filter:initial}
+/* 首页与材质 */
+.sky-nav h1{min-width:0;margin-right:12px;gap:8px;letter-spacing:.06em;font-weight:690}
+.sky-nav h1 svg{width:39px;height:39px;flex:none}
+#brandName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-actions button svg,.fab svg{stroke-width:1.85}
+.nav-actions button svg{width:22px;height:22px}
+body.no-pet .mascot-wrap,body.no-date .date-chip,body.no-quote .foot,body.no-host .card .card-host,body.no-shine .card-front:before{display:none}
+.grid .card :is(.card-stack,.card-shell,.card-front,.card-back){border-radius:var(--card-radius)}
+.grid.small-cards .card :is(.card-stack,.card-shell,.card-front,.card-back){border-radius:calc(var(--card-radius) * .8)}
+body[data-glass]{
+  --glaze:linear-gradient(138deg,rgb(255 255 255 / calc(.23 * var(--glass-light))),transparent 48%,rgb(255 255 255 / calc(.14 * var(--glass-light))));
+  --glass-pane:color-mix(in srgb,var(--card) var(--glass-tint),transparent);
+  --beam:rgb(255 255 255 / calc(.84 * var(--glass-light)));
+  --spec-alpha:.24;
+  --edge:inset 0 1.5px 1.5px var(--beam),inset 0 -1px 1.5px rgb(255 255 255 / calc(.52 * var(--glass-light))),0 8px 24px #0928571c,0 2px 5px #153b6412
+}
+body.dark-sky[data-glass]{
+  --glaze:linear-gradient(140deg,rgb(255 255 255 / calc(.1 * var(--glass-light))),transparent 45%,#fff1);
+  --beam:rgb(255 255 255 / calc(.39 * var(--glass-light)));
+  --spec-alpha:.13
+}
+body[data-glass] :is(.searchbar,.card-front,.fab,.nav-actions button,#quickAdd,.glass-demo-lens){
+  --flare:radial-gradient(166px circle at var(--spec-x,14%) var(--spec-y,0%),rgb(255 255 255 / calc(var(--spec-alpha) * var(--glass-light))),transparent 83%);
+  --surface-fx:blur(var(--glass-blur)) saturate(var(--glass-sat)) var(--optic-filter,brightness(1));
+  -webkit-backdrop-filter:var(--surface-fx);backdrop-filter:var(--surface-fx);
+  border-color:color-mix(in srgb,var(--beam) 78%,var(--rim));background:var(--flare),var(--glaze),var(--glass-pane)
+}
+body[data-glass] .searchbar{background:var(--flare),var(--glaze),color-mix(in srgb,var(--card) calc(16% + var(--glass-tint) * .84),transparent)}
+body[data-glass] .nav-actions button{
+  background:var(--flare),var(--glaze),rgb(255 255 255 / calc(.32 * var(--glass-tint)));
+  color:white;box-shadow:var(--edge)
+}
+body[data-glass][data-layout=zen] .nav-actions button{color:var(--text)}
+body[data-glass] .card:hover .card-front{background-color:color-mix(in srgb,var(--card) calc(13% + var(--glass-tint)),transparent)}
+body[data-glass] .card-host,body[data-glass] #searchInput::placeholder{color:color-mix(in srgb,var(--text) 70%,var(--text2))}
+body[data-glass=clear] :is(.card-name,.card-host,#quickAdd,#searchInput){text-shadow:0 1px 5px var(--card)}
+body[data-glass=clear] .card-host,body[data-glass=clear] #searchInput::placeholder{color:var(--text)}
+body[data-glass] .prefs-backdrop:not(.previewing) .prefs.m.wide{
+  --panel-fx:blur(var(--panel-blur)) saturate(var(--glass-sat)) var(--optic-filter,brightness(1));
+  -webkit-backdrop-filter:var(--panel-fx);backdrop-filter:var(--panel-fx);
+  background:var(--glaze),color-mix(in srgb,#eff6ff calc(24% + var(--glass-tint) * .68),transparent)
+}
+body[data-glass].dark-sky .prefs-backdrop:not(.previewing) .prefs.m.wide{background:var(--glaze),color-mix(in srgb,#10192b calc(36% + var(--glass-tint) * .65),transparent)}
+body[data-glass] .prefs .lens-control{
+  --control-fx:blur(var(--glass-blur)) saturate(var(--glass-sat)) var(--optic-filter,brightness(1));
+  -webkit-backdrop-filter:var(--control-fx);backdrop-filter:var(--control-fx)
+}
+body[data-glass] .prefs.m:before,body[data-glass] .prefs.m:after{opacity:var(--glass-light)}
+body[data-glass].dark-sky .prefs.m:before,body[data-glass].dark-sky .prefs.m:after{opacity:calc(.45 * var(--glass-light))}
+body.fixed-light .prefs.m{--glint-x:8%!important;--glint-y:0%!important}
+body[data-glass] :is(.m-backdrop:not(.prefs-backdrop) .m,.chat){
+  background:var(--glaze),color-mix(in srgb,var(--panel) calc(74% + var(--glass-tint) * .28),transparent);
+  -webkit-backdrop-filter:blur(var(--panel-blur)) saturate(var(--glass-sat));backdrop-filter:blur(var(--panel-blur)) saturate(var(--glass-sat))
+}
+@media(max-width:700px){
+  .sky-nav h1 svg{width:32px;height:32px}
+  .nav-actions button svg{width:20px;height:20px}
+}
+/* macOS 风格窗口控件 */
+.window-lights{position:absolute;left:18px;top:22px;z-index:5;display:flex;align-items:center}
+.m .m-head button.m-x,#chatCloseBtn,.prefs.m .window-lights button{
+  display:grid;position:relative;inset:auto;place-items:center;border:0;background:none;box-shadow:none;
+  -webkit-backdrop-filter:none;backdrop-filter:none;transform:none;width:34px;height:36px;
+  cursor:pointer;padding:0;border-radius:18px;flex:none;color:#6c100c;--lamp:#ff5f57
+}
+.m-head .m-x,#chatCloseBtn{order:-1;margin-left:-7px;margin-right:-4px}
+.prefs.m .window-lights button{width:24px}
+.prefs.m .window-lights .window-mini{--lamp:#febc2e;color:#835000}
+.prefs.m .window-lights .window-zoom{--lamp:#28c840;color:#005e14}
+.m .m-x::before,#chatCloseBtn::before,.window-lights button::before{
+  content:"";width:14px;height:14px;background:var(--lamp);border-radius:50%;box-shadow:inset 0 0 0 1px #0002,0 .5px 0 #fff4
+}
+.m .m-head button.m-x svg,#chatCloseBtn svg,.prefs.m .window-lights button svg,.window-mini::after,.window-zoom::after{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;transition:opacity .12s;pointer-events:none;width:12px;height:12px;stroke-width:3
+}
+.window-mini::after,.window-zoom::after{content:"";width:8px;background:currentColor}
+.window-mini::after{height:1.6px}
+.window-zoom::after{height:8px;clip-path:polygon(0 0,70% 0,0 70%,0 0,100% 100%,30% 100%,100% 30%,100% 100%)}
+.is-zoomed .window-zoom::after{transform:translate(-50%,-50%) rotate(180deg) scale(.77)}
+.m .m-head .m-x:is(:hover,:focus-visible) svg,#chatCloseBtn:is(:hover,:focus-visible) svg,
+.prefs.m .window-lights:is(:hover,:focus-within) button svg,.window-lights:is(:hover,:focus-within) button::after{opacity:1}
+.window-lights button:active::before,.m-head .m-x:active::before,#chatCloseBtn:active::before{filter:brightness(.82)}
+@media(min-width:701px){
+  .prefs.m.wide.is-zoomed{width:100%;height:100%}
+  .prefs-rail{padding-top:24px}
+  .prefs-rail h2{font-size:22px;padding-left:88px;margin:2px 0 18px}
+  .prefs-header{padding-right:var(--edge-space)}
+  .prefs-item{padding:7px 12px;min-height:42px}
+  .prefs-group{gap:3px}
+  .prefs-group+.prefs-group{margin-top:16px}
+  .prefs-group+.prefs-group::before{top:-8px}
+  .prefs-find{margin-bottom:14px}
+}
+@media(max-width:700px){
+  .window-lights,.prefs.prefs-index .window-lights{left:auto;right:12px;top:13px}
+  .prefs.prefs-index .window-lights{top:18px}
+  .prefs.m .window-lights button.m-x{width:44px;height:44px}
+  .prefs.m .window-lights button:not(.m-x){display:none}
+  .window-lights button.m-x::before,.m-head button.m-x::before,#chatCloseBtn::before{width:19px;height:19px}
+  .prefs.m .window-lights button.m-x svg,.m .m-head button.m-x svg,#chatCloseBtn svg{opacity:1;width:14px;height:14px}
+}
+.prefs-item>span{color:color-mix(in srgb,var(--tile) 70%,var(--ink));background:color-mix(in srgb,var(--tile) 10%,var(--float));box-shadow:var(--rim-shadow);border-radius:10px}
+.prefs-item span svg{stroke-width:2;width:18px;height:18px}
+.prefs-item[aria-current=page]>span{color:var(--select-text);background:var(--selection)}
+/* 材质预览和首页选项 */
+.glass-demo{
+  isolation:isolate;position:relative;overflow:hidden;height:clamp(116px,15vh,158px);border-radius:24px;
+  display:grid;place-items:center;background:var(--sky) center/cover no-repeat;box-shadow:var(--cast)
+}
+.glass-contours{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;filter:drop-shadow(0 1px 1px #27508e3d)}
+.glass-demo-lens{
+  width:clamp(144px,43%,252px);height:64px;border-radius:40px;position:relative;
+  display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-size:19px;letter-spacing:.08em;
+  font-weight:700;box-shadow:var(--edge);border:1px solid var(--rim)
+}
+.glass-demo-lens svg{width:25px;height:25px}
+.material-choices{display:flex;gap:4px;padding:5px;margin:12px 0 18px;background:var(--inlay);border-radius:21px}
+.material-choice,.reset-option{display:flex;align-items:center;justify-content:center;gap:7px}
+.material-choice{flex:1;min-width:0;color:var(--muted);font-weight:550;border-radius:18px;font-size:14px;height:41px;transition:background .2s}
+.material-choice svg{width:19px;height:19px}
+.material-choice[aria-pressed=true]{background:var(--hot);color:var(--selection);box-shadow:var(--cast),var(--rim-shadow);font-weight:650}
+.reset-option{margin-left:auto;color:var(--selection);font-size:13px;font-weight:550;letter-spacing:0;min-height:32px}
+.prefs .sb-title .reset-option svg{width:15px;height:15px}
+.tuning-row,.home-field{display:flex;align-items:center;gap:16px;min-height:48px;font-size:14px;font-weight:540}
+.tuning-row>span{min-width:5.2em}
+.tuning-row output{font-size:13px;font-weight:570;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right;min-width:3.6em}
+.tuning-row+.tuning-row,.tuning-row+.switch-row,.switch-row+.tuning-row{border-top:1px solid var(--line-glass)}
+.tuning-row input:disabled{opacity:.42;cursor:default}
+.prefs .home-field .input{width:0;flex:1;margin-left:auto;max-width:76%;font-size:15px}
+.prefs .home-field+.home-field{margin-top:8px}
+.prefs .pet-picker{grid-column:1/-1;margin:0;padding-top:14px;padding-bottom:5px}
+.prefs .pet-picker .sb-title .switch-row{margin-left:auto;width:auto;padding:0;min-height:34px;gap:9px}
+.prefs .pet-picker .sb-title .sw-info b{font-size:13px}
+.species-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:8px 0 6px}
+.species-option{
+  display:flex;align-items:center;justify-content:center;gap:6px;border-radius:17px;background:var(--float);
+  font-size:14px;font-weight:540;padding:9px 3px;box-shadow:var(--rim-shadow);border:1px solid transparent;transition:transform .2s
+}
+.species-option[aria-pressed=true]{color:var(--selection);background:var(--hot);box-shadow:0 0 0 1px var(--selection);border-color:var(--selection);font-weight:660}
+.species-option>span{width:44px;display:block;pointer-events:none}
+.species-option .gg-bear{width:100%;display:block}
+@media(hover:hover){
+  .species-option:hover{transform:translateY(-2px)}
+  .material-choice:hover,.reset-option:hover{color:var(--ink)}
+}
+@media(max-width:820px){
+  .species-option{flex-direction:column;gap:3px;font-size:13px;padding:6px 0}
+  .species-list{gap:6px}
+}
+@media(max-width:540px){
+  .material-choice{font-size:13px;flex-direction:column;gap:3px;height:58px}
+  .material-choices{margin:10px 0 14px}
+  .tuning-row{gap:6px;font-size:13px}
+  .tuning-row output{font-size:12px}
+  .prefs .home-field .input{font-size:16px}
+  .prefs .pet-picker{padding:12px 12px 4px}
+  .prefs .pet-picker .sb-title{font-size:15px;gap:5px}
+  .prefs .pet-picker .sb-title .switch-row{gap:5px}
+  .prefs .pet-picker .sb-title .sw-info b{font-size:12px}
+}
+@media(max-width:360px){
+  .species-option{font-size:12px}
+  .species-option>span{width:38px}
+  .prefs .pet-picker .sb-title>svg{display:none}
+  .reset-option{font-size:12px;gap:4px}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body[data-glass] .prefs-backdrop:not(.previewing) .prefs.m.wide,
+  body[data-glass].dark-sky .prefs-backdrop:not(.previewing) .prefs.m.wide{background:var(--panel)}
+}
+@media(prefers-reduced-transparency:reduce){
+  body[data-glass] :is(.searchbar,.card-front,.fab,.nav-actions button,#quickAdd,.glass-demo-lens),
+  body[data-glass] .prefs-backdrop:not(.previewing) .prefs.m.wide,
+  body[data-glass].dark-sky .prefs-backdrop:not(.previewing) .prefs.m.wide{background:var(--panel);backdrop-filter:none;-webkit-backdrop-filter:none;color:var(--text)}
+}
+</style>
+</head>
 <body data-theme="milk">
 <div id="bgDecor" aria-hidden="true"></div>
 <div id="app">
   <header class="sky-nav">
-    <h1><svg viewBox="0 0 54 44" aria-hidden="true">
-      <defs><linearGradient id="cloudfill" x2="0" y2="1"><stop stop-color="white"/><stop offset=".6" stop-color="#fff"/><stop offset="1" stop-color="#c2e5ff"/></linearGradient></defs>
-      <path d="M15 38C-1 38-2 18 12 17C16 1 38 3 40 19C54 20 53 38 40 38Z" fill="url(#cloudfill)" stroke="white" stroke-width="1.4"/>
-      <path stroke="#3973c0" stroke-width="3" stroke-linecap="round" d="M18 24v2m14-2v2m-10 2q3 4 6 0" fill="none"/><path d="M42 3l2.9 5.3 6 1.1-4.2 4.4.9 6-5.6-2.7-5.3 2.7.7-6-4.3-4.4 6-1.1Z" fill="#ffcf4c" stroke="#fff" stroke-width="1.7" stroke-linejoin="round"/>
-    </svg>咕咕导航</h1>
+    <h1><svg viewBox="0 0 44 44" fill="none" aria-hidden="true"><circle cx="22" cy="22" r="17.4" stroke="currentColor" stroke-width="2.5" opacity=".76" stroke-dasharray="21 12 44 11 22" transform="rotate(-78 22 22)"/><path d="M36.2 6.8 25.7 26.4 7.8 37.2l10.4-19.5Z" fill="currentColor"/><path d="M22 22 7.8 37.2l10.4-19.5Z" fill="#4289ee" opacity=".63"/><circle cx="22" cy="22" r="2.3" fill="#2872d9"/></svg><span id="brandName">航标</span></h1>
     <div class="nav-actions">
-      <button id="sceneBtn" title="背景与动态效果" aria-label="背景与动态效果"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 7q2.5-3 5 0t5 0 5 0 5 0M2 12q2.5-3 5 0t5 0 5 0 5 0M2 17q2.5-3 5 0t5 0 5 0 5 0"/></svg></button>
-      <button id="wardrobeBtn" title="咕咕的衣橱" aria-label="装扮咕咕"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"><path d="M8.7 3c.5 4.3 6.1 4.3 6.6 0l4.1 1.4 3.1 5.5-4 2.2-1-1.8V21h-11V10.3l-1 1.8-4-2.2 3.1-5.5Z"/></svg></button>
-      <button id="settingsBtn" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linejoin="round"><path d="M10 2h4l.8 2.4 2.1 1.2 2.4-.5 2 3.4-1.7 1.9v3.1l1.7 1.9-2 3.5-2.4-.5-2.1 1.2L14 22h-4l-.8-2.4-2.1-1.2-2.4.5-2-3.5 1.7-1.9v-3.1L2.7 8.5l2-3.4 2.4.5 2.1-1.2Z"/><circle cx="12" cy="12" r="3.55"/></svg></button>
+      <button id="sceneBtn" title="背景与动态效果" aria-label="背景与动态效果"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-landscape"></use></svg></button>
+      <button id="wardrobeBtn" title="桌宠与装扮" aria-label="桌宠与装扮"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-shirt"></use></svg></button>
+      <button id="settingsBtn" title="设置" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-gear"></use></svg></button>
     </div>
   </header>
   <main>
@@ -1484,32 +1675,32 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
        <span id="greetText"></span><i></i><span id="dateText"></span>
       </div>
       <div class="mascot-wrap">
-        <button id="mascot" class="mascot" aria-label="和咕咕打招呼" title="和咕咕打招呼"></button>
+        <button id="mascot" class="mascot" aria-label="和桌宠打招呼" title="和桌宠打招呼"></button>
         <div class="mascot-burst" id="mascotBurst"></div>
         <svg viewBox="0 0 40 46" class="pet-flares" aria-hidden="true"><path fill="#fff8ad" stroke="#fff" stroke-width="1.6" d="M16 4Q17 18 29 19Q17 20 16 34Q15 20 3 19Q15 18 16 4Z"/><path fill="white" d="M31 26Q32 35 40 36Q32 37 31 45Q30 37 22 36Q30 35 31 26Z"/></svg>
       </div>
     </div>
       <div class="searchbar" id="searchbar">
         <button class="engine-chip" id="engineChip" title="切换搜索引擎">
-          <svg class="chip-ico" id="chipIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+          <svg class="chip-ico" id="chipIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-globe"></use></svg>
           <span class="chip-name" id="chipName">百度</span>
-          <svg class="chip-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          <svg class="chip-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-caret"></use></svg>
         </button>
-        <input id="searchInput" type="text" placeholder="搜索点什么吧…" autocomplete="off" spellcheck="false" maxlength="200" aria-label="搜索框">
+        <input id="searchInput" type="text" placeholder="搜索网页…" autocomplete="off" spellcheck="false" maxlength="200" aria-label="搜索框">
         <kbd class="key-hint" aria-hidden="true">/</kbd>
         <button class="search-btn" id="searchBtn" title="搜索" aria-label="搜索">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"></use></svg>
         </button>
         <div class="drop drop-engine" id="engineDropdown" hidden>
           <div class="drop-head"><span>选择搜索引擎</span></div>
           <div class="drop-list" id="engineList"></div>
           <div class="drop-foot">
             <button class="btn sm" id="engineAddBtn" style="flex:1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M12 5v14M5 12h14"/></svg>
+              <svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"></use></svg>
               添加
             </button>
             <button class="btn sm" id="engineManageBtn" style="flex:1">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><path d="M7.5 12h9"/></svg>
+              <svg style="width:14px;height:14px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sliders"></use></svg>
               管理
             </button>
           </div>
@@ -1524,11 +1715,11 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
     <section class="grid-wrap">
       <div class="grid-head">
         <span class="gh-title">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-grid"></use></svg>
           快捷方式
         </span>
         <span class="gh-count" id="gridCount">0 个</span>
-        <button id="quickAdd" type="button" aria-label="新建快捷方式" title="新建快捷方式"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.25" stroke-linecap="round"><use href="#i-plus"/></svg>添加</button>
+        <button id="quickAdd" type="button" aria-label="新建快捷方式" title="新建快捷方式"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-plus"></use></svg>添加</button>
       </div>
       <div class="grid" id="grid">
         <div class="grid-overlay" id="gridOverlay" aria-hidden="true"></div>
@@ -1537,20 +1728,20 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
   </main>
   <footer class="foot">
       <div class="daily-quote">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sparkle"></use></svg>
         <span id="dailyQuote">保持专注，高效工作</span>
       </div>
   </footer>
 </div>
 <button class="fab" id="fab" aria-label="AI 聊天">
   <span class="fab-ring"></span>
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="3"/><circle cx="9.5" cy="13.5" r="1.4"/><circle cx="14.5" cy="13.5" r="1.4"/><path d="M9.5 16.5h5M12 9V5.5M9.5 5.5h5"/></svg>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-robot"></use></svg>
   <span class="fab-label">找 AI 聊两句</span>
 </button>
 <section class="chat closed" id="chatPanel" aria-label="AI 聊天窗口">
   <div class="chat-head">
     <div class="chat-avatar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="14" height="11" rx="3"/><circle cx="9.5" cy="13.5" r="1.4"/><circle cx="14.5" cy="13.5" r="1.4"/><path d="M9.5 16.5h5M12 9V5.5M9.5 5.5h5"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-robot"></use></svg>
       <span class="chat-dot" id="chatDot"></span>
     </div>
     <div class="chat-title">
@@ -1559,7 +1750,7 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
       <span id="chatStatus">前往设置配置 API 后开始对话</span>
     </div>
     <button class="icon-btn" id="chatSettingsBtn" title="API 设置" aria-label="API 设置">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-sliders"></use></svg>
     </button>
     <button class="icon-btn" id="chatCloseBtn" title="关闭" aria-label="关闭聊天">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -1572,7 +1763,7 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
   </div>
   <div class="chat-msgs" id="chatMsgs">
     <div class="chat-empty" id="chatEmpty">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10.5" r="1.2"/><circle cx="15" cy="10.5" r="1.2"/><path d="M9 14.5c.8 1 1.9 1.5 3 1.5s2.2-.5 3-1.5"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chat"></use></svg>
       配置好模型后，在这里和 AI 聊天吧<br>对话记录最多自动保存 50 条
     </div>
   </div>
@@ -1585,7 +1776,7 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
     <div class="chat-actions">
       <span class="cnt" id="chatChar">0/500</span>
       <button class="chat-send" id="chatSend" title="发送" aria-label="发送">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-send"></use></svg>
       </button>
     </div>
   </div>
@@ -1595,68 +1786,104 @@ body[data-layout=zen] .sample-demo{color:var(--ink)}
 <div id="toastRoot" class="toast-root" role="status" aria-live="polite"></div>
 <input type="file" id="fileImport" accept=".json,application/json" hidden>
 <input type="file" id="fileEngineBatch" accept=".xlsx,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv" hidden>
+<!-- Lucide Icons · lucide-static@0.468.0 · https://lucide.dev
+ISC License
+
+Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+-->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <symbol id="i-landscape" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="17" rx="4"/><circle cx="8.4" cy="9" r="1.6"/><path d="m3 17 4-4 3.4 3.3 5.7-6 5.2 5.2"/></symbol>
-    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 10h18M10 10v11"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.3"/><path d="M11 11h1v5m-1.5 0h3M12 7.6v.2"/></symbol>
-    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8.7 3c.5 4.3 6.1 4.3 6.6 0l4.1 1.4 3.1 5.5-4 2.2-1-1.8V21h-11V10.3l-1 1.8-4-2.2 3.1-5.5Z"/></symbol>
-    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
-    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 6h2c6 0 6 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></symbol>
-    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></symbol>
-    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="M13.5 6.5l3 3"/></symbol>
-    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
-    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></symbol>
-    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></symbol>
-    <symbol id="i-caret" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
-    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
-    <symbol id="i-robot" viewBox="0 0 24 24"><rect x="5" y="9" width="14" height="11" rx="3"/><circle cx="9.5" cy="13.5" r="1.4"/><circle cx="14.5" cy="13.5" r="1.4"/><path d="M9.5 16.5h5M12 9V5.5M9.5 5.5h5"/></symbol>
-    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M6 9l6 6 6-6M4 21h16"/></symbol>
-    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V3M6 9l6-6 6 6M4 21h16"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 3v4h-4"/></symbol>
-    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></symbol>
-    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.6 4.1 1.3 6-5.4-3-5.4 3 1.3-6L3.3 9.3l6.1-.7L12 3z"/></symbol>
-    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.5-9A5.4 5.4 0 0 1 12 6.4 5.4 5.4 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9z"/></symbol>
-    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
-    <symbol id="i-tv" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="2.5"/><path d="M8.5 6.5h7M10 2.5l2 3.5 2-3.5"/></symbol>
-    <symbol id="i-game" viewBox="0 0 24 24"><rect x="2.5" y="7.5" width="19" height="9" rx="4.5"/><path d="M7 11v3M5.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></symbol>
-    <symbol id="i-code" viewBox="0 0 24 24"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></symbol>
-    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 3h2l2.5 12.5h10.8L21 7H6"/></symbol>
-    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h14"/></symbol>
-    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H5l-3 3V12a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8z"/></symbol>
-    <symbol id="i-camera" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7L10 4h4l2 3"/><circle cx="12" cy="14" r="3.5"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 9.5V21h14V9.5"/></symbol>
-    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="10" r="2.4"/><circle cx="12" cy="6.5" r="2.4"/><circle cx="18" cy="10" r="2.4"/><path d="M6 13.5c0 4 2.7 6.5 6 6.5s6-2.5 6-6.5"/></symbol>
-    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A5.5 5.5 0 0 1 17.4 9.8 4.4 4.4 0 0 1 17 18z"/></symbol>
-    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></symbol>
-    <symbol id="i-dots" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
-    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 6.2A10.6 10.6 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.6 17.6 0 0 1-3 3.8M6.3 6.8A17 17 0 0 0 2 12s3.5 6.5 10 6.5a9.7 9.7 0 0 0 4-.8"/></symbol>
-    <symbol id="i-wand" viewBox="0 0 24 24"><path d="M15 4l1.2 3.8L20 9l-3.8 1.2L15 14l-1.2-3.8L10 9l3.8-1.2L15 4z"/><path d="M5 20l1-1M6.5 14.5l-1 3.5 3.5-1"/></symbol>
-    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v15H6z"/><path d="M14 2v5h5"/></symbol>
-    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></symbol>
-    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v5M12 18h.01"/></symbol>
-    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
-    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10.5" r="1.3"/><circle cx="12" cy="8" r="1.3"/><circle cx="16" cy="10.5" r="1.3"/><path d="M12 21c-1.7 0-2-1.3-.9-2.1"/></symbol>
-    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
-    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
-    <symbol id="i-api" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
-    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 13v5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h5"/></symbol>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2.1 2.1M17.4 17.4l2.1 2.1M19.5 4.5l-2.1 2.1M6.6 17.4l-2.1 2.1"/></symbol>
-    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
-    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z"/><path d="M8 4v5h8V4M8 21v-7h8v7"/></symbol>
-    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
-    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></symbol>
-    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12L20 3M16 7l3 3M13 10l2 2"/></symbol>
-    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-landscape" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /><circle cx="9" cy="9" r="2" /><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1" /><rect width="7" height="5" x="14" y="3" rx="1" /><rect width="7" height="9" x="14" y="12" rx="1" /><rect width="7" height="5" x="3" y="16" rx="1" /></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" /></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z" /></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4" /><path d="m18 2 4 4-4 4" /><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22" /><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2" /><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45" /></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="M12 5v14" /></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /><path d="m15 5 4 4" /></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18" /><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" /><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" /><line x1="10" x2="10" y1="11" y2="17" /><line x1="14" x2="14" y1="11" y2="17" /></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 1 1 0 10h-2" /><line x1="8" x2="16" y1="12" y2="12" /></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" /><path d="M2 12h20" /></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" /><path d="m21.854 2.147-10.94 10.939" /></symbol>
+    <symbol id="i-robot" viewBox="0 0 24 24"><path d="M12 8V4H8" /><rect width="16" height="12" x="4" y="8" rx="2" /><path d="M2 14h2" /><path d="M20 14h2" /><path d="M15 13v2" /><path d="M9 13v2" /></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" x2="12" y1="15" y2="3" /></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" x2="12" y1="3" y2="15" /></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" /><path d="M21 3v5h-5" /><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" /><path d="M8 16H3v5" /></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" /></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="18" cy="16" r="3" /></symbol>
+    <symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2" ry="2" /><polyline points="17 2 12 7 7 2" /></symbol>
+    <symbol id="i-game" viewBox="0 0 24 24"><line x1="6" x2="10" y1="11" y2="11" /><line x1="8" x2="8" y1="9" y2="13" /><line x1="15" x2="15.01" y1="12" y2="12" /><line x1="18" x2="18.01" y1="10" y2="10" /><path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z" /></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4" /><path d="m6 8-4 4 4 4" /><path d="m14.5 4-5 16" /></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1" /><circle cx="19" cy="21" r="1" /><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" /></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01" /><path d="M12 12h.01" /><path d="M16 12h.01" /></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2" /><circle cx="18" cy="8" r="2" /><circle cx="20" cy="16" r="2" /><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z" /></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></symbol>
+    <symbol id="i-dots" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /><circle cx="12" cy="12" r="3" /></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49" /><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242" /><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143" /><path d="m2 2 20 20" /></symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" /></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /><circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /><circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /><circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z" /></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4" /><line x1="10" x2="3" y1="4" y2="4" /><line x1="21" x2="12" y1="12" y2="12" /><line x1="8" x2="3" y1="12" y2="12" /><line x1="21" x2="16" y1="20" y2="20" /><line x1="12" x2="3" y1="20" y2="20" /><line x1="14" x2="14" y1="2" y2="6" /><line x1="8" x2="8" y1="10" y2="14" /><line x1="16" x2="16" y1="18" y2="22" /></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3" /><path d="M3 5V19A9 3 0 0 0 21 19V5" /><path d="M3 12A9 3 0 0 0 21 12" /></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="m7 11 2-2-2-2" /><path d="M11 13h4" /><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="M10 14 21 3" /><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" /></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" /></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /><path d="M7 3v4a1 1 0 0 0 1 1h7" /></symbol>
+    <symbol id="i-arrow-l" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7" /><path d="M19 12H5" /></symbol>
+    <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" /><path d="m21 2-9.6 9.6" /><circle cx="7.5" cy="15.5" r="5.5" /></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" /><circle cx="12" cy="12" r="10" /></symbol>
+    <symbol id="i-panels" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M3 9h18" /><path d="M9 21V9" /></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z" /><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12" /><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17" /></symbol>
+    <symbol id="i-blend" viewBox="0 0 24 24"><circle cx="9" cy="9" r="7" /><circle cx="15" cy="15" r="7" /></symbol>
+    <symbol id="i-aperture" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m14.31 8 5.74 9.94" /><path d="M9.69 8h11.48" /><path d="m7.38 12 5.74-9.94" /><path d="M9.69 16 3.95 6.06" /><path d="M14.31 16H2.83" /><path d="m16.62 12-5.74 9.94" /></symbol>
+    <symbol id="i-contrast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 18a6 6 0 0 0 0-12v12z" /></symbol>
+    <symbol id="i-type" viewBox="0 0 24 24"><polyline points="4 7 4 4 20 4 20 7" /><line x1="9" x2="15" y1="20" y2="20" /><line x1="12" x2="12" y1="4" y2="20" /></symbol>
+    <symbol id="i-rotate-ccw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" /><path d="M3 3v5h5" /></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M12 3v18" /><path d="M3 12h18" /><rect x="3" y="3" width="18" height="18" rx="2" /></symbol>
+    <symbol id="i-droplets" viewBox="0 0 24 24"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z" /><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97" /></symbol>
+    <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1" /></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2" /><line x1="8" x2="16" y1="21" y2="21" /><line x1="12" x2="12" y1="17" y2="21" /></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" /><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" /><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0" /><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" /></symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2" /><path d="M14 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /><path d="M6 2v2" /></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M8 2v4" /><path d="M16 2v4" /><rect width="18" height="18" x="3" y="4" rx="2" /><path d="M3 10h18" /></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /><path d="M15 5.764v15" /><path d="M9 3.236v15" /></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3" /></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" /></symbol>
   </defs>
 </svg>
 <script>
@@ -1724,9 +1951,44 @@ const THEMES = [
   { id:"rose",     name:"暗夜玫瑰", dark:true },
   { id:"slate",    name:"石板灰",   dark:true }
 ];
+const MATERIALS=[
+  {id:'liquid',name:'液态玻璃',icon:'droplets',blur:2,tint:36,saturation:135,refraction:72,gleam:78},
+  {id:'frosted',name:'毛玻璃',icon:'layers',blur:23,tint:64,saturation:118,refraction:18,gleam:34},
+  {id:'clear',name:'透明玻璃',icon:'aperture',blur:0,tint:12,saturation:110,refraction:84,gleam:88}
+];
+const GLASS_RANGES=[
+  ['refraction','边缘折射',0,100,'%'],['blur','背景模糊',0,32,'px'],['tint','玻璃着色',0,85,'%'],
+  ['saturation','色彩饱和度',50,200,'%'],['gleam','边缘高光',0,100,'%']
+];
+const HOME_DEFAULTS={homeName:'',searchHint:'',showDate:true,showQuote:true,showHost:true,shine:true,cardRadius:28};
+function glassValues(material,values){
+  const result={};
+  for(const [k,,min,max] of GLASS_RANGES){
+    const n=values?.[k];
+    result[k]=Number.isFinite(n)?clamp(Math.round(n),min,max):material[k];
+  }
+  return result;
+}
+function normalizePersonalization(){
+  const material=MATERIALS.find(m=>m.id===state.glass)||MATERIALS[0];
+  const profiles={};
+  for(const m of MATERIALS)profiles[m.id]=glassValues(m,state.glassProfiles?.[m.id]);
+  Object.assign(state,{glass:material.id,glassProfiles:profiles},glassValues(material,state));
+  if(!PETS.some(p=>p.id===state.pet))state.pet='bear';
+  for(const key of ['showPet','showDate','showQuote','showHost','shine','followLight']){
+    if(typeof state[key]!=='boolean')state[key]=true;
+  }
+  for(const [key,len] of [['homeName',10],['searchHint',36]]){
+    state[key]=typeof state[key]==='string'?state[key].slice(0,len):'';
+  }
+  state.cardRadius=Number.isFinite(state.cardRadius)?clamp(Math.round(state.cardRadius),6,38):HOME_DEFAULTS.cardRadius;
+  state.petScale=Number.isFinite(state.petScale)?clamp(Math.round(state.petScale),50,85):75;
+}
 function defaultState(){
   return {
     version: VERSION,
+    ...HOME_DEFAULTS, pet:"bear", showPet:true, petScale:75,
+    glass:"liquid", ...glassValues(MATERIALS[0]), glassProfiles:{}, followLight:true,
     theme: "milk", scene:"waves", sky:"auto", motion:true, speed:1,
     layout: "standard",
     historyEnabled: true,
@@ -1802,7 +2064,7 @@ function openModal(opts){
   tSpan.textContent = title || "";
   t.appendChild(tSpan);
   const x = document.createElement("button");
-  x.className = "m-x";
+  x.className = "m-x"; x.title="关闭";
   x.setAttribute("aria-label", "关闭");
   x.appendChild(icon("x"));
   x.addEventListener("click", () => {
@@ -2072,47 +2334,148 @@ const ggParts = {
  wings:[0,72,200,86,bothSides('<path d="M57 130Q38 97 11 82Q-4 80 10 106C-5 103 11 127 18 126Q11 141 51 144" fill="url(#gg-glass)" stroke="#649bec" stroke-width="7"/><path d="M57 130Q38 97 11 82Q-4 80 10 106C-5 103 11 127 18 126Q11 141 51 144" fill="url(#gg-fur)" stroke="#e4faff" stroke-width="3"/><path d="M10 106L23 114M18 126L30 129" stroke="#a6baff" stroke-width="3"/>')],
  cloak:[4,72,192,118,`<path d="M50 91Q96 110 150 90Q164 141 190 158Q166 189 101 177Q57 191 10 158Q44 128 50 91" fill="url(#gg-rose)" stroke="#b43462" stroke-width="3"/><path d="M17 158Q98 187 183 158" fill="none" stroke="#ffe182" stroke-width="5"/>${bothSides(ggStar(43,151,.8,-18))}`]
 };
-function petArt(home){
- const paw=bothSides(`<g class="gg-paw"><ellipse cx="55" cy="148" rx="18.3" ry="15" fill="url(#gg-fur)" stroke="#ab7571" stroke-width="2.7"/><path d="M45 155l.8-4m7 7 .3-5" stroke="#db9d90" stroke-width="2.2"/></g>`);
- // 首页以下巴（y=151）对齐搜索框，爪尖（y=163）伸出画布搭在边框上，按钮热区留在框外。
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 ${home?151:206}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="gg-bear">
- <g class="gg-pose"><g data-part="back"></g>
- ${home?'':`<ellipse cx="100" cy="160" rx="47" ry="36" fill="url(#gg-fur)" stroke="#a27471" stroke-width="3"/><ellipse cx="100" cy="171" rx="26" ry="19" fill="#ffdbbf"/>${bothSides('<ellipse cx="66" cy="179" rx="19" ry="20" fill="url(#gg-fur)" stroke="#ae7772" stroke-width="3"/><ellipse cx="66" cy="182" rx="9" ry="7" fill="#ffb1a4"/><g fill="#ffb1a4"><circle cx="57" cy="174" r="2.5"/><circle cx="65" cy="170" r="3"/><circle cx="73" cy="174" r="2.5"/></g>')}`}
- <g class="gg-head">${bothSides(`<g class="gg-ear"><circle cx="51" cy="59" r="23.5" fill="url(#gg-fur)" stroke="#986562" stroke-width="3.2"/><circle cx="51" cy="60" r="14.7" fill="url(#gg-ear)"/><path d="M35 54q3-10 12-11" stroke="white" stroke-width="4"/></g>`)}
- <path d="M100 43C62 43 39 60 32 88C18 127 38 151 100 151S182 127 168 88C161 60 138 43 100 43Z" fill="url(#gg-fur)" stroke="#966463" stroke-width="3.3"/>
- <path d="M50 74Q64 53 92 52" stroke="white" stroke-width="6" opacity=".94"/>
- <g class="gg-pin">${ggStar(54,67,.87,-20)}</g>
- <g class="gg-look">
- ${bothSides(`<ellipse cx="51" cy="118" rx="19" ry="13" fill="url(#gg-cheek)" opacity=".91"/><path d="M44 117l-1 2m7-2-1 3" stroke="#fff6ee" stroke-width="2.5"/>`)}
- <g class="gg-eyes">${[71,129].map((x,i)=>`<g class="gg-eye gg-eye${i}"><g class="eye-star">${ggStar(x,103,.88,6)}</g><g class="gg-blink"><ellipse cx="${x}" cy="103" rx="8.6" ry="10.5" fill="url(#gg-pupil)"/><circle cx="${x-2}" cy="99" r="2.8" fill="#fff"/><circle cx="${x+3}" cy="107" r="1.6" fill="#f6c9a1"/></g></g>`).join('')}</g>
- <g stroke="#522e33" stroke-width="4.6"><path class="gg-wink" d="M63 105q8-11 16 0"/><path class="gg-laugh" d="M121 105q8-11 16 0"/><path class="gg-sad" d="M63 104l14-6M123 98l14 6"/></g>
- <ellipse cx="100" cy="117" rx="20" ry="13.2" fill="#ffedda"/>
- <path d="M94 110q0-4 6-4t6 4q-1 5-6 5t-6-5" fill="#542e31"/>
- <path d="M97 109h2" stroke="#f7c6ab" stroke-width="1.8"/>
- <g stroke="#542e31" stroke-width="2.9"><path class="gg-smile" d="M100 114v3q-4 7-10 1m10-1q4 7 10 1"/><path class="gg-laugh" fill="#ff8185" d="M90 117Q100 120 110 117Q109 130 100 130T90 117Z"/><path class="gg-sad" d="M93 123q7-6 14 0"/></g>
- <g data-part="face"></g></g><g data-part="hat"></g></g></g>${paw}
- </svg>`;
+const PETS=[
+  {id:'bear',name:'小熊'},
+  {id:'cat',name:'狸花猫'},
+  {id:'shiba',name:'柴犬'},
+  {id:'rabbit',name:'垂耳兔'}
+];
+
+// 复用同一套渐变定义，切换角色或同时展示多个头像时不重复创建 SVG ID。
+const coats={
+  bear:   {fur:'fur',    edge:'#966463', toes:'#db9d90', belly:'#ffdbbf', eyes:'#542e31'},
+  cat:    {fur:'tabby',  edge:'#3c4a61', toes:'#9daabc', belly:'#fffafa', eyes:'#29364c', shades:['#ecf3ff','#aab7cc','#77859d']},
+  shiba:  {fur:'ginger', edge:'#925033', toes:'#d9a67b', belly:'#fff7e3', eyes:'#492926', shades:['#ffdf96','#ffa953','#e67736']},
+  rabbit: {fur:'snow',   edge:'#79658a', toes:'#c2b1d3', belly:'#ffe4ed', eyes:'#4e3356', shades:['#fff','#faf7ff','#ddd5f5']}
+};
+for(const coat of Object.values(coats)){
+  if(!coat.shades)continue;
+  const ramp=document.createElementNS(petDefs.namespaceURI,'radialGradient');
+  ramp.id='gg-'+coat.fur;
+  ramp.setAttribute('cx','43%');ramp.setAttribute('cy','25%');ramp.setAttribute('r','79%');
+  ramp.innerHTML=coat.shades.map((c,i)=>'<stop offset="'+[0,.65,1][i]+'" stop-color="'+c+'"/>').join('');
+  petDefs.querySelector('defs').append(ramp);
 }
+
+function petHead(kind){
+  if(kind==='cat')return `
+    ${bothSides(`<g class="gg-ear">
+      <path d="M31 85C21 55 20 21 29 19Q43 16 78 52L63 79Z" fill="url(#gg-tabby)" stroke="#3c4a61" stroke-width="3.4"/>
+      <path d="M36 72Q27 39 32 30Q39 29 63 53Z" fill="#f4a7a8" stroke="#885d70" stroke-width="2.6"/>
+      <path d="M34 40Q34 51 37 58" stroke="#ffc9c3" stroke-width="4"/>
+    </g>`)}
+    <path d="M100 43Q50 43 32 84L24 82Q22 91 28 98L20 99L27 111C31 137 61 151 100 151S169 137 173 111L180 99L172 98Q178 91 176 82L168 84Q150 43 100 43Z" fill="url(#gg-tabby)" stroke="#3c4a61" stroke-width="3.3"/>
+    <path d="M29 111Q37 111 48 113Q80 119 91 98Q100 82 109 98Q120 119 152 113Q163 111 171 111C167 135 139 149.4 100 149.4S33 135 29 111Z" fill="url(#gg-fur)"/>
+    <path d="M92 45Q100 44 108 45Q100 93 92 45Z" fill="#57667f"/>
+    ${bothSides(`<path d="M68 51L82 47Q89 88 68 51ZM32 89L36 80Q74 100 32 89ZM29 99L27 106Q68 101 29 99Z" fill="#57667f"/>
+      <path d="M43 78Q49 68 57 65" stroke="#f6fcff" stroke-width="3.8" opacity=".82"/>`)}`;
+  if(kind==='shiba')return `
+    ${bothSides(`<g class="gg-ear">
+      <path d="M37 83C30 64 37 26 46 23C57 19 78 45 82 54L58 80Z" fill="url(#gg-ginger)" stroke="#925033" stroke-width="3.2"/>
+      <path d="M43 67Q39 49 47 33Q53 34 68 56Z" fill="#a95538"/>
+      <path d="M46 66L49 49L53 54L54 46L64 58Z" fill="#ffbf94"/>
+    </g>`)}
+    <path d="M100 43C63 43 44 57 33 90Q31 99 23 107L29 108C24 130 55 151 100 151S176 130 171 108L177 107Q169 99 167 90C156 57 137 43 100 43Z" fill="url(#gg-ginger)" stroke="#925033" stroke-width="3.3"/>
+    <path d="M31 108C43 95 59 122 78 110C89 102 91 95 100 95S111 102 122 110C141 122 157 95 169 108C174 127 146 149.4 100 149.4S26 127 31 108Z" fill="url(#gg-fur)"/>
+    ${bothSides(`<path d="M60 84Q70 71 80 81C86 89 57 95 60 84Z" fill="#fff4d4"/>`)}
+    <path d="M67 56Q80 49 98 50" stroke="#ffedbe" stroke-width="4" opacity=".82"/>`;
+  if(kind==='rabbit')return `
+    ${bothSides(`<g class="gg-ear">
+      <path d="M71 54C48 24 13 52 8 91C4 114 11 128 23 129C39 130 42 114 45 103L65 76Z" fill="url(#gg-snow)" stroke="#79658a" stroke-width="3.3"/>
+      <path d="M51 53C31 55 17 80 16 103C15 114 19 121 23 120C28 119 33 104 34 92Q36 71 51 53Z" fill="url(#gg-ear)"/>
+      <path d="M26 56Q17 67 15 79" stroke="white" stroke-width="4"/>
+    </g>`)}
+    <path d="M100 43C61 43 42 67 35 91C20 130 48 151 100 151S180 130 165 91C158 67 139 43 100 43Z" stroke="#79658a" stroke-width="3.3" fill="url(#gg-snow)"/>
+    <path d="M79 54Q86 47 93 48L87 38Q99 38 104 46Q112 39 118 42L113 50" fill="#fff" stroke="#79658a" stroke-width="3"/>
+    <path d="M55 78Q61 67 72 62" stroke="white" stroke-width="5"/>`;
+  return `
+    ${bothSides(`<g class="gg-ear"><circle cx="51" cy="59" r="23.5" fill="url(#gg-fur)" stroke="#986562" stroke-width="3.2"/><circle cx="51" cy="60" r="14.7" fill="url(#gg-ear)"/><path d="M35 54q3-10 12-11" stroke="white" stroke-width="4"/></g>`)}
+    <path d="M100 43C62 43 39 60 32 88C18 127 38 151 100 151S182 127 168 88C161 60 138 43 100 43Z" fill="url(#gg-fur)" stroke="#966463" stroke-width="3.3"/>
+    <path d="M50 74Q64 53 92 52" stroke="white" stroke-width="6" opacity=".94"/>
+    <g class="gg-pin">${ggStar(54,67,.87,-20)}</g>`;
+}
+
+function petMuzzle(kind){
+  if(kind==='cat')return `
+    <g class="tabby-lines">${bothSides('<path d="M43 115L13 111M42 122L16 126" stroke="#495971" stroke-width="2.9"/>')}</g>
+    <path d="M94 111C91 105 109 105 106 111L100 117Z" stroke="#663f4d" stroke-width="2.4" fill="#ff999a"/>`;
+  if(kind==='shiba')return `
+    <path class="gg-smile" d="M94 120C92 139 108 139 106 120Z" fill="#ff8185" stroke="#763733" stroke-width="2.2"/>
+    <path d="M90 109C89 101 111 101 110 109Q108 117 100 117T90 109Z" fill="url(#gg-pupil)"/>
+    <path d="M95 108L100 107" stroke="#d1a58c" stroke-width="2.5"/>`;
+  if(kind==='rabbit')return `
+    <path d="M94 111Q95 106 100 109Q105 106 106 111L100 116Z" fill="#f68d9c" stroke="#a34d76" stroke-width="2"/>
+    <path class="gg-smile" d="M95 121L96 130H104L105 121M100 124V129" stroke="#8e739b" fill="white" stroke-width="1.7"/>`;
+  return '<ellipse cx="100" cy="117" rx="20" ry="13.2" fill="#ffedda"/><path d="M94 110q0-4 6-4t6 4q-1 5-6 5t-6-5" fill="#542e31"/><path d="M97 109h2" stroke="#f7c6ab" stroke-width="1.8"/>';
+}
+
+function petArt(home,kind=state.pet){
+  if(!PETS.some(p=>p.id===kind))kind='bear';
+  const coat=coats[kind];
+  const paws=bothSides(`<g class="gg-paw"><ellipse cx="55" cy="148" rx="18.3" ry="15" fill="url(#gg-${kind==='rabbit'?'snow':'fur'})" stroke="${coat.edge}" stroke-width="2.7"/><path d="M45 155l.8-4m7 7 .3-5" stroke="${coat.toes}" stroke-width="2.2"/></g>`);
+  const body=home?'':`
+    <ellipse cx="100" cy="160" rx="47" ry="36" fill="url(#gg-${coat.fur})" stroke="${coat.edge}" stroke-width="3"/>
+    <ellipse cx="100" cy="171" rx="26" ry="19" fill="${coat.belly}"/>
+    ${bothSides(`<ellipse cx="66" cy="179" rx="19" ry="20" fill="url(#gg-fur)" stroke="${coat.edge}" stroke-width="3"/><ellipse cx="66" cy="182" rx="9" ry="7" fill="#ffb1a4"/><g fill="#ffb1a4"><circle cx="57" cy="174" r="2.5"/><circle cx="65" cy="170" r="3"/><circle cx="73" cy="174" r="2.5"/></g>`)}`;
+  const eyes=[71,129].map((x,i)=>`<g class="gg-eye gg-eye${i}">
+    <g class="eye-star">${ggStar(x,103,.88,6)}</g>
+    <g class="gg-blink">
+      ${kind==='cat'?`<ellipse cx="${x}" cy="103" rx="11" ry="11.5" fill="#67dac6" stroke="#314051" stroke-width="2.5"/>`:''}
+      <ellipse cx="${x}" cy="103" rx="${kind==='cat'?6.8:8.6}" ry="10.5" fill="url(#gg-pupil)"/>
+      <circle cx="${x-2}" cy="99" r="2.8" fill="#fff"/><circle cx="${x+3}" cy="107" r="1.6" fill="#f6c9a1"/>
+    </g>
+  </g>`).join('');
+  // 首页以下巴（y=151）对齐搜索框，爪尖（y=163）伸出画布搭在边框上，按钮热区留在框外。
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 ${home?151:206}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="gg-bear" data-species="${kind}" data-home="${home}">
+    <g class="gg-pose"><g data-part="back"></g>${body}
+      <g class="gg-head">${petHead(kind)}
+        <g class="gg-look">
+          ${bothSides('<ellipse cx="51" cy="118" rx="19" ry="13" fill="url(#gg-cheek)" opacity=".78"/><path d="M44 117l-1 2m7-2-1 3" stroke="#fff6ee" stroke-width="2.5"/>')}
+          <g class="gg-eyes">${eyes}</g>
+          <g stroke="${coat.eyes}" stroke-width="4.6"><path class="gg-wink" d="M63 105q8-11 16 0"/><path class="gg-laugh" d="M121 105q8-11 16 0"/><path class="gg-sad" d="M63 104l14-6M123 98l14 6"/></g>
+          ${petMuzzle(kind)}
+          <g stroke="${coat.eyes}" stroke-width="2.9">
+            <path class="gg-smile" d="M100 116v2q-4 7-10 1m10-1q4 7 10 1"/>
+            <path class="gg-laugh" fill="#ff8185" d="M90 117Q100 120 110 117Q109 130 100 130T90 117Z"/>
+            <path class="gg-sad" d="M93 123q7-6 14 0"/>
+          </g>
+          <g data-part="face"></g>
+        </g>
+        <g data-part="hat"></g>
+      </g>
+    </g>${paws}
+  </svg>`;
+}
+
 function dressBear(node){
- const svg=node.querySelector('.gg-bear');
- svg.classList.toggle('starred',state.dress.face==='star-eye');
- svg.classList.toggle('no-pin',['bow','cap','wreath','hat-star','beret'].includes(state.dress.hat));
- for(const part of svg.querySelectorAll('[data-part]')){
+  const selected=PETS.find(p=>p.id===state.pet)||PETS[0];
+  let svg=node.querySelector('.gg-bear');
+  if(!svg||svg.dataset.species!==selected.id){
+    const home=svg?svg.dataset.home==='true':node.id!=='dressPreview';
+    node.innerHTML=petArt(home,selected.id);
+    svg=node.querySelector('.gg-bear');
+  }
+  svg.classList.toggle('starred',state.dress.face==='star-eye');
+  svg.classList.toggle('no-pin',['bow','cap','wreath','hat-star','beret'].includes(state.dress.hat));
+  svg.classList.toggle('extra-whiskers',state.dress.face==='whisker');
+  for(const part of svg.querySelectorAll('[data-part]')){
     const id=state.dress[part.dataset.part];
     if(part.dataset.worn===id) continue;
     const changed=!!part.dataset.worn;
     part.dataset.worn=id;
     part.innerHTML=id==='star-eye'?'':ggParts[id]?.[4]||'';
-    if(changed && !REDUCED && part.animate && id!=='none') {
+    if(changed && !REDUCED && part.animate && id!=='none'){
       part.getAnimations().forEach(a=>a.cancel());
       part.animate([{opacity:.2},{opacity:1}],{duration:175,easing:'ease-out'});
     }
- }
+  }
 }
 function renderDress(){
- const node=$('#mascot');
- if(!node.querySelector('svg'))node.innerHTML=petArt(true);
- dressBear(node);
+  const node=$('#mascot');
+  const selected=PETS.find(p=>p.id===state.pet)||PETS[0];
+  node.title='和'+selected.name+'打招呼';
+  node.setAttribute('aria-label',node.title);
+  dressBear(node);
 }
 function tileArt(id){
  const art=ggParts[id];
@@ -2471,8 +2834,10 @@ function fillCardLayer(el, sc, child){
   el.innerHTML = "";
   const ico = document.createElement("div");
   ico.className = "card-ico";
-  const art=brandArt(child?child.url:sc.url);
+  const custom = !child && sc.customIcon && SHORTCUT_ICONS.has(sc.customIcon);
+  const art = custom ? "" : brandArt(child ? child.url : sc.url);
   if(art){ico.classList.add("branded");ico.innerHTML=art;}
+  else if (custom) ico.appendChild(icon(sc.customIcon));
   else ico.appendChild(icon(child ? (child.icon || iconForDomain(child.url)) : (sc.icon || iconForDomain(sc.url)), null));
   const name = document.createElement("div");
   name.className = "card-name";
@@ -2913,6 +3278,38 @@ function fieldRow(labelText, inputEl, hintText){
   if (hintText) { const h = document.createElement("div"); h.className = "hint"; h.innerHTML = hintText; f.appendChild(h); }
   return f;
 }
+
+const SHORTCUT_ICONS = new Map([
+  ["","自动"],["globe","网站"],["home","主页"],["star","收藏"],["heart","喜爱"],["bookmark","书签"],
+  ["mail","邮件"],["chat","消息"],["calendar","日历"],["cloud","云端"],["folder","文件夹"],["book","阅读"],
+  ["code","代码"],["api","终端"],["robot","机器人"],["rocket","火箭"],["monitor","电脑"],["game","游戏"],
+  ["music","音乐"],["headphones","耳机"],["tv","视频"],["camera","相机"],["map","地图"],["coffee","咖啡"]
+]);
+function shortcutIconPicker(current, onChange){
+  const el = document.createElement("div");
+  el.className = "shortcut-icons";
+  el.setAttribute("role", "radiogroup");
+  el.setAttribute("aria-label", "快捷方式图标");
+  const group = uid();
+  const selected = SHORTCUT_ICONS.has(current) ? current : "";
+  for (const [id, title] of SHORTCUT_ICONS) {
+    const item = document.createElement("label");
+    item.title = title;
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = group;
+    radio.value = id;
+    radio.checked = selected === id;
+    radio.setAttribute("aria-label", title);
+    const face = document.createElement("span");
+    if (id) face.appendChild(icon(id, null, 19));
+    else face.textContent = title;
+    item.append(radio,face);
+    el.appendChild(item);
+  }
+  el.addEventListener("change", onChange);
+  return {el, get: () => el.querySelector("input:checked").value};
+}
 function openShortcutNewModal(){
   let dirty = false;
   const name = document.createElement("input");
@@ -2926,6 +3323,8 @@ function openShortcutNewModal(){
   body.appendChild(fieldRow("快捷方式地址", url, "不填协议时会自动补上 https://"));
   const sf = fieldRow("卡片大小", size.el, "1x1 方卡 / 1x2 竖卡 / 2x1 横卡 / 2x2 大方卡");
   body.appendChild(sf);
+  const art = shortcutIconPicker("", () => { dirty = true; });
+  body.appendChild(fieldRow("图标", art.el));
   [name, url].forEach(inp => inp.addEventListener("input", () => { dirty = true; }));
   const foot = document.createElement("div");
   const cancel = document.createElement("button");
@@ -2955,7 +3354,7 @@ function openShortcutNewModal(){
     const [cw, ch] = size.get();
     if (!nm) { toast("请填写名称", "warn", "edit"); name.focus(); return; }
     if (!u) { toast("网址格式不正确", "err", "warning"); url.focus(); return; }
-    state.shortcuts.push({ id: uid(), name: nm, url: u, icon: iconForDomain(domainOf(u)), cw, ch, children: [], cur: 0 });
+    state.shortcuts.push({ id: uid(), name: nm, url: u, icon: iconForDomain(domainOf(u)), customIcon: art.get(), cw, ch, children: [], cur: 0 });
     saveState();
     statInc("shortcuts");
     renderGrid();
@@ -2976,6 +3375,8 @@ function openShortcutEditModal(sc){
   body.style.padding = "4px 2px";
   body.appendChild(fieldRow("名称", name));
   body.appendChild(fieldRow("网址", url));
+  const art = shortcutIconPicker(sc.customIcon, () => { dirty = true; });
+  body.appendChild(fieldRow("图标", art.el));
   [name, url].forEach(inp => inp.addEventListener("input", () => { dirty = true; }));
   const foot = document.createElement("div");
   const cancel = document.createElement("button");
@@ -3000,7 +3401,8 @@ function openShortcutEditModal(sc){
     const u = normalizeUrl(url.value);
     if (!nm) { toast("请填写名称", "warn", "edit"); return; }
     if (!u) { toast("网址格式不正确", "err", "warning"); return; }
-    sc.name = nm; sc.url = u; sc.icon = iconForDomain(domainOf(u));
+    if (sc.url !== u) sc.icon = iconForDomain(domainOf(u));
+    sc.name = nm; sc.url = u; sc.customIcon = art.get();
     saveState();
     updateCardNode(cardNodes[sc.id], sc);
     handle.close();
@@ -3088,22 +3490,174 @@ function markChoice(group,active){
     b.setAttribute('aria-pressed',String(b===active));b.classList.toggle('active',b===active);
   }
 }
+function applyHome(){
+  const body=document.body;
+  const label=state.homeName.trim()||'航标';
+  document.title=label;
+  $('#brandName').textContent=label;
+  $('#searchInput').placeholder=state.searchHint.trim()||'搜索网页…';
+  body.classList.toggle('no-pet',!state.showPet);
+  body.classList.toggle('no-date',!state.showDate);
+  body.classList.toggle('no-quote',!state.showQuote);
+  body.classList.toggle('no-host',!state.showHost);
+  body.classList.toggle('no-shine',!state.shine);
+  body.style.setProperty('--pet-scale',state.petScale/100);
+  body.style.setProperty('--card-radius',state.cardRadius+'px');
+  syncOptics();
+}
+function applyGlass(){
+  const body=document.body;
+  body.dataset.glass=state.glass;
+  body.classList.toggle('fixed-light',!state.followLight);
+  for(const [key,value] of Object.entries({
+    'glass-blur':state.blur+'px','glass-tint':state.tint+'%','glass-sat':state.saturation+'%',
+    'glass-light':state.gleam/100,'panel-blur':Math.max(16,12+state.blur*.72)+'px'
+  }))body.style.setProperty('--'+key,value);
+  syncOptics();
+}
+function preferenceSlider(host,range,apply){
+  const [key,name,min,max,unit]=range;
+  const row=document.createElement('label');
+  row.className='tuning-row';
+  const label=document.createElement('span'),slider=document.createElement('input'),value=document.createElement('output');
+  label.textContent=name;slider.type='range';slider.min=min;slider.max=max;
+  slider.id='adjust-'+key;slider.setAttribute('aria-label',name);
+  value.setAttribute('for',slider.id);
+  function sync(){
+    slider.value=state[key];value.textContent=state[key]+unit;
+    slider.setAttribute('aria-valuetext',value.textContent);
+    slider.style.setProperty('--fill',((state[key]-min)/(max-min)*100)+'%');
+  }
+  sync();
+  slider.oninput=()=>{state[key]=slider.valueAsNumber;sync();apply()};
+  slider.onchange=saveState;
+  row.append(label,slider,value);
+  host.append(row);
+  return {slider,sync};
+}
+function renderGlassTab(host){
+  const demo=document.createElement('div');
+  demo.className='glass-demo';
+  demo.setAttribute('aria-hidden','true');
+  demo.innerHTML=scenePreview(state.scene)+
+    '<svg viewBox="0 0 640 152" preserveAspectRatio="none" class="glass-contours"><g stroke="white" stroke-width="2.3" fill="none">'+
+    Array.from({length:9},(_,i)=>'<path opacity="'+(.96-i*.06)+'" d="M-10 '+(52+i*12)+' C145 '+(-88+i*24)+' 255 '+(191+i*11)+' 444 '+(41+i*10)+' S610 '+(36+i*12)+' 680 '+(46+i*14)+'"/>').join('')+'</g></svg>'+
+    '<div class="glass-demo-lens"></div>';
+  const lens=$('.glass-demo-lens',demo);
+  lens.append(icon('compass'),document.createTextNode('航标'));
+  const types=document.createElement('div');types.className='material-choices';
+  types.setAttribute('role','group');types.setAttribute('aria-label','玻璃材质');
+  const tuning=setBlock('材质细节','sliders');
+  const reset=prefButton('reset-option','还原此材质','rotate-ccw');
+  $('.sb-title',tuning).append(reset);
+  const controls=GLASS_RANGES.map(range=>preferenceSlider(tuning,range,applyGlass));
+  function selectMaterial(material,button,resetValues=false){
+    const current=MATERIALS.find(m=>m.id===state.glass);
+    state.glassProfiles[current.id]=glassValues(current,state);
+    state.glass=material.id;
+    Object.assign(state,glassValues(material,resetValues?null:state.glassProfiles[material.id]));
+    markChoice(types,button);
+    for(const control of controls)control.sync();
+    applyGlass();saveState();
+  }
+  for(const m of MATERIALS){
+    const b=prefButton('material-choice',m.name,m.icon);
+    b.dataset.material=m.id;types.append(b);
+    b.onclick=()=>selectMaterial(m,b);
+    if(m.id===state.glass)b.setAttribute('aria-pressed','true');
+    else b.setAttribute('aria-pressed','false');
+  }
+  reset.onclick=()=>selectMaterial(MATERIALS.find(m=>m.id===state.glass),$('[aria-pressed=true]',types),true);
+  const note=document.createElement('p');note.className='set-note';
+  if(!opticsSupported()){
+    controls[0].slider.disabled=true;
+    note.textContent='当前浏览器或系统设置不支持实时折射。已保留你的折射参数。';
+    tuning.prepend(note);
+  }
+  prefSwitch(tuning,'高光跟随指针','使用鼠标时，玻璃边缘随指针移动而变亮',state.followLight,on=>{
+    state.followLight=on;applyGlass();saveState();
+  });
+  host.append(demo,types,tuning);
+  syncOptics();
+}
+function renderHomeTab(host){
+  const text=setBlock('首页文字','type');
+  for(const [key,name,placeholder,len] of [['homeName','首页名称','航标',10],['searchHint','搜索框提示','搜索网页…',36]]){
+    const row=document.createElement('label'),input=document.createElement('input');
+    row.className='home-field';input.className='input';input.type='text';input.name=key;
+    input.placeholder=placeholder;input.maxLength=len;input.value=state[key];input.autocomplete='off';
+    input.oninput=()=>{state[key]=input.value;applyHome();saveState()};
+    row.append(name,input);text.append(row);
+  }
+  const items=setBlock('显示内容','panels');
+  for(const [key,label] of [['showDate','日期与问候语'],['showQuote','底部每日一句'],['showHost','快捷方式域名'],['shine','快捷方式扫光']]){
+    prefSwitch(items,label,key==='showHost'?'在卡片空间足够时显示':'',state[key],on=>{state[key]=on;applyHome();saveState()});
+  }
+  preferenceSlider(items,['cardRadius','卡片圆角',6,38,'px'],applyHome);
+  const reset=prefButton('reset-option','还原本页','rotate-ccw');
+  $('.sb-title',text).append(reset);
+  reset.onclick=()=>{
+    Object.assign(state,HOME_DEFAULTS);applyHome();saveState();
+    host.replaceChildren();renderHomeTab(host);
+    $('.reset-option',host).focus({preventScroll:true});
+  };
+  host.append(text,items);
+}
+function petPicker(refresh){
+  const block=setBlock('选择桌宠','paw'),picker=document.createElement('div');
+  block.classList.add('pet-picker');picker.className='species-list';
+  picker.setAttribute('role','group');picker.setAttribute('aria-label','桌宠种类');
+  for(const pet of PETS){
+    const b=prefButton('species-option');
+    b.dataset.pet=pet.id;
+    b.innerHTML='<span aria-hidden="true">'+petArt(true,pet.id)+'</span>';
+    b.append(pet.name);
+    b.setAttribute('aria-pressed',String(pet.id===state.pet));
+    b.onclick=()=>{state.pet=pet.id;markChoice(picker,b);renderDress();refresh();saveState()};
+    picker.append(b);
+  }
+  block.append(picker);
+  const visible=prefSwitch(block,'首页显示桌宠',state.layout==='zen'?'极简布局下自动隐藏':'',state.showPet,on=>{
+    state.showPet=on;applyHome();saveState();
+  });
+  if(state.layout!=='zen')$('.sb-title',block).append(visible);
+  preferenceSlider(block,['petScale','桌宠大小',50,85,'%'],applyHome);
+  return block;
+}
+function watchHighlights(){
+  if(REDUCED||!matchMedia('(pointer:fine)').matches)return;
+  let previous=null;
+  document.addEventListener('pointermove',event=>{
+    const surface=state.followLight&&event.target.closest?.('.searchbar,.card-front,.glass-demo-lens,.nav-actions button,.fab,#quickAdd');
+    if(previous&&previous!==surface){
+      previous.style.removeProperty('--spec-x');previous.style.removeProperty('--spec-y');
+    }
+    previous=surface;
+    if(!surface)return;
+    const rect=surface.getBoundingClientRect();
+    surface.style.setProperty('--spec-x',Math.round(event.clientX-rect.left)+'px');
+    surface.style.setProperty('--spec-y',Math.round(event.clientY-rect.top)+'px');
+  },{passive:true});
+}
 function openSettings(tabId){
   const narrow=matchMedia('(max-width:700px)');
   const pages=[
     ['appearance','外观','palette','#397cff','主题 配色 深色 浅色 颜色 模式',renderAppearanceTab],
     ['background','背景','landscape','#22b7c4','墙纸 壁纸 动态 波浪 速度 '+SCENES.map(s=>s.name).join(' '),skyPanel],
+    ['glass','玻璃材质','droplets','#008bb6','液态玻璃 透明玻璃 毛玻璃 材质 强度 高光 折射 饱和 模糊 颜色',renderGlassTab],
     ['layout','布局与时钟','layout','#8063f0','时间 秒 标准 极简 双栏 搜索',renderLayoutTab],
-    ['wardrobe','咕咕衣橱','shirt','#f29132','桌宠 皮肤 装扮 换装 帽子 背饰',body=>body.append(createWardrobe())],
+    ['wardrobe','桌宠与装扮','paw','#c46c25','桌宠 小熊 狸花猫 柴犬 垂耳兔 大小 衣橱 皮肤 装扮 换装 帽子 背饰',body=>body.append(createWardrobe())],
+    ['home','首页定制','panels','#3677c9','首页 标题 名称 搜索框 提示 日期 问候 每日一句 卡片 圆角 域名 扫光 快捷方式',renderHomeTab],
     ['search','搜索','search','#2586f6','历史 记录 引擎 百度 必应',renderSearchTab],
     ['ai','AI 助手','robot','#6454e8','模型 聊天 服务商 接口 key API DeepSeek',renderAiTab],
     ['data','数据管理','database','#29b880','导出 导入 恢复 配置 备份 快捷方式',renderDataTab],
     ['help','使用指南','book','#ef647d','帮助 手柄 键盘 快捷键 操作',renderHelpTab],
-    ['about','关于咕咕','info','#74859a','贡献者 作者 wuyu2006 ChatGPT Codex GitHub',renderAboutTab]
+    ['about','关于航标','info','#74859a','贡献者 作者 wuyu2006 ChatGPT Codex GitHub',renderAboutTab]
   ].map(([id,name,symbol,color,words,render])=>({id,name,symbol,color,words,render}));
   const wrap=document.createElement('div');wrap.className='prefs-frame';
   const h=openModal({title:'设置',body:wrap,wide:true,autoFocus:false,onClose:()=>{
     narrow.removeEventListener('change',resize);
+    syncOptics();
     document.documentElement.classList.remove('prefs-open');
   }});
   h.el.classList.add('prefs');
@@ -3122,7 +3676,19 @@ function openSettings(tabId){
   const peek=prefButton('prefs-peek lens-control','预览','eye');
   const resume=prefButton('prefs-resume lens-control','返回设置','arrow-l');
   head.prepend(back);head.append(peek);wrap.append(rail,section);
-  h.el.append(close,resume);$('.m-head',h.el).remove();
+  const lights=document.createElement('div');lights.className='window-lights';
+  const minimize=prefButton('window-mini'),zoom=prefButton('window-zoom');
+  minimize.title='收起设置，预览首页';minimize.setAttribute('aria-label',minimize.title);
+  minimize.onclick=()=>preview(true);
+  function setZoom(on){
+    h.el.classList.toggle('is-zoomed',on);
+    zoom.title=on?'还原窗口':'放大窗口';zoom.setAttribute('aria-label',zoom.title);
+    syncOptics();
+  }
+  setZoom(false);
+  zoom.onclick=()=>setZoom(!h.el.classList.contains('is-zoomed'));
+  lights.append(close,minimize,zoom);
+  h.el.append(lights,resume);$('.m-head',h.el).remove();
   let current,group;
   const enter=id=>{
     const p=pages.find(d=>d.id===id)||pages[0];
@@ -3131,14 +3697,15 @@ function openSettings(tabId){
     h.el.dataset.section=p.id;
     pages.forEach(d=>d.btn.setAttribute('aria-current',d===p?'page':'false'));
     p.btn.style.setProperty('--from-y',(!narrow.matches&&oldY&&newY?oldY-newY:0)+'px');
-    peek.hidden=!['appearance','background','layout','wardrobe'].includes(p.id);
+    peek.hidden=!['appearance','background','glass','layout','wardrobe','home'].includes(p.id);
     title.textContent=p.name;pane.replaceChildren();pane.scrollTop=0;
     p.render(pane,enter);
+    syncOptics();
     if(narrow.matches)title.focus({preventScroll:true});
     if(!REDUCED)pane.animate([{opacity:.35,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:220,easing:'ease-out'});
   };
   pages.forEach((p,i)=>{
-    if([0,4,7].includes(i)){
+    if([0,6,9].includes(i)){
       group=document.createElement('div');group.className='prefs-group';nav.append(group);
     }
     const b=prefButton('prefs-item');
@@ -3166,7 +3733,8 @@ function openSettings(tabId){
   };
   function preview(show){
     h.back.classList.toggle('previewing',show);
-    (show?resume:peek).focus({preventScroll:true});
+    (show?resume:peek.hidden?(narrow.matches?back:minimize):peek).focus({preventScroll:true});
+    syncOptics();
   }
   peek.onclick=()=>preview(true);resume.onclick=()=>preview(false);
   h.back.onpointerdown=e=>{if(e.target===h.back){if(h.back.classList.contains('previewing'))preview(false);else h.close()}};
@@ -3182,6 +3750,7 @@ function openSettings(tabId){
   });
   if(!REDUCED&&matchMedia('(pointer:fine)').matches){
     h.el.onpointermove=e=>{
+      if(!state.followLight)return;
       const r=h.el.getBoundingClientRect();
       h.el.style.setProperty('--glint-x',Math.round(e.clientX-r.x)+'px');
       h.el.style.setProperty('--glint-y',Math.round(e.clientY-r.y)+'px');
@@ -3196,7 +3765,7 @@ function openSettings(tabId){
 }
 function renderAboutTab(body){
   const banner=document.createElement('div');banner.className='prefs-about';
-  banner.innerHTML='<div class="about-art">'+scenePreview(state.scene)+'</div><div class="about-pet">'+petArt(true)+'</div><h3>咕咕导航</h3>';
+  banner.innerHTML='<div class="about-art">'+scenePreview(state.scene)+'</div><div class="about-pet">'+petArt(true)+'</div><h3>航标</h3>';
   dressBear($('.about-pet',banner));
   const people=setBlock('项目贡献者','heart');
   for(const [name,what,symbol] of [['wuyu2006','项目发起、设计与维护','user'],['ChatGPT（OpenAI Codex）','AI 协作开发、界面设计与测试','code']]){
@@ -3238,6 +3807,7 @@ function createWardrobe(){
    </div>`;
   const find=sel=>dressWrap.querySelector(sel);
   const tabs=find('#dressTabs'),shelf=find('#dressGrid'),avatar=find('#dressPreview');
+  dressWrap.prepend(petPicker(refreshLook));
   const groups=[['hat','帽子'],['face','面部'],['back','背饰']];
   let category='hat',lastLook=null;
   avatar.onclick=()=>{avatar.classList.add('happy');setTimeout(()=>avatar.classList.remove('happy'),800)};
@@ -3329,7 +3899,7 @@ function renderAppearanceTab(body,enter){
   }
   const bar=document.createElement('div');bar.className='sample-search';
   bar.append(icon('globe'),document.createElement('i'),icon('search'));
-  if(state.layout!=='zen'){
+  if(state.layout!=='zen'&&state.showPet){
     const bear=document.createElement('div');bear.id='samplePet';bear.innerHTML=petArt(true);dressBear(bear);
     bar.append(bear);
   }
@@ -4416,14 +4986,24 @@ function openApiAddModal(){
 function renderHelpTab(body){
   const groups = [
     {
+      title:"个性化首页",icon:"sliders",
+      items:[
+        ["桌宠与装扮","点右上角的衣服图标切换桌宠、搭配装扮或调整大小。极简布局会隐藏桌宠。"],
+        ["玻璃材质","三种材质会分别保存你的调整。想看清边缘折射，可以选透明玻璃，拖动折射滑块观察预览里的曲线。"],
+        ["首页定制","改写标题和搜索提示，设置卡片圆角和扫光。清空文字就能恢复默认内容。"],
+        ["预览首页","点眼睛图标暂时收起设置。桌面左上角的红、黄、绿按钮可以关闭、收起或缩放设置窗口。"]
+      ]
+    },
+    {
       title: "快捷方式",
       icon: "star",
       items: [
-        ["右键卡片", "弹出菜单：编辑名称与网址 / 新增子链接 / 删除（删除有二次确认）"],
+        ["卡片菜单", "右键或点卡片右上角的菜单，编辑名称和网址、添加子链接或删除卡片。"],
+        ["自选图标", "添加或编辑快捷方式时可以指定图标，选「自动」即可恢复网站标识。"],
         ["滚轮 / 按住左键左右拖动 / 手指滑动", "有子链接的卡片会以双层堆叠样式提示，可快速切换子链接"],
         ["长按拖动", "拖动卡片排序，松手后其余卡片会平滑让位（带位移动画）"],
         ["右键空白处", "新建快捷方式（名称 + 地址 + 1x1 / 1x2 / 2x1 / 2x2 尺寸）或打开设置"],
-        ["1x2 / 2x1 / 2x2", "卡片支持横竖尺寸，列数随屏幕宽度自动调整（手机 4 列 / 平板 6 列 / 电脑 8 列）"]
+        ["1x2 / 2x1 / 2x2", "卡片支持不同宽高，列数会随屏幕宽度和布局自动调整。"]
       ]
     },
     {
@@ -5002,7 +5582,7 @@ async function callModel(turn){
   box.scrollTop = box.scrollHeight;
   const messages = [{
     role: "system",
-    content: "你是咕咕导航助手。你必须在回复的最后一行用方括号命令实际执行操作。\n\n" +
+    content: "你是起始页「航标」的 AI 助手。你必须在回复的最后一行用方括号命令实际执行操作。\n\n" +
       "可用命令（必须严格按格式输出，不要加反引号或代码块）：\n" +
       "[add-shortcut:名称:网址]\n" +
       "[set-theme:主题名] 可选：奶白/浅粉/薄荷绿/薰衣草紫/桃橙/海蓝/抹茶绿/柠黄/夜紫/深灰/午夜蓝/森林绿/皇室蓝/摩卡棕/暗夜玫瑰/石板灰\n" +
@@ -5605,7 +6185,107 @@ function updateClock(){
   if(el.textContent!==time)el.textContent=time;
   chip.classList.toggle("with-seconds",state.showSeconds);
 }
+// 根据圆角矩形的表面法线，用斯涅尔定律近似光线穿过玻璃后的偏移。
+// 位移图只储存方向与距离，实际背景由浏览器逐帧采样，不包含控件文字和图标。
+const reducedGlass=matchMedia('(prefers-reduced-transparency:reduce)');
+// 部分浏览器能解析 url()，但不会对背景合成层执行 SVG 滤镜。
+const canRefract=!!(window.chrome&&window.ResizeObserver&&window.SVGFEDisplacementMapElement&&CSS.supports('backdrop-filter','url(#lens)'));
+let lensUnavailable=false;
+function opticsSupported(){return canRefract&&!lensUnavailable&&!reducedGlass.matches}
+const syncOptics=(()=>{
+  const NS='http://www.w3.org/2000/svg', targets='.searchbar,#grid .card-front,.prefs.m,.prefs .lens-control,.glass-demo-lens';
+  const cache=new Map(), watched=new Set();
+  let defs,resize,changed,frame=0,serial=0;
+  function makeLens(w,h,r){
+    const ratio=Math.min(1,720/Math.max(w,h),Math.sqrt(145000/(w*h)));
+    const canvas=document.createElement('canvas'),W=canvas.width=Math.max(1,Math.round(w*ratio)),H=canvas.height=Math.max(1,Math.round(h*ratio));
+    const ctx=canvas.getContext('2d'),image=ctx.createImageData(W,H),data=image.data;
+    const edge=Math.min(r,Math.min(w,h)*.32,36);
+    for(let j=0;j<H;j++){
+      const y=(j+.5)*h/H-h/2,dy=Math.max(0,Math.abs(y)-h/2+r);
+      for(let i=0;i<W;i++){
+        const x=(i+.5)*w/W-w/2,dx=Math.max(0,Math.abs(x)-w/2+r);
+        const k=(j*W+i)*4;
+        const len=Math.sqrt(dx*dx+dy*dy),depth=r-len;
+        let sx=0,sy=0;
+        if(depth<edge&&len>0){
+          const sin=Math.min(.998,1-depth/edge);
+          const bend=Math.tan(Math.asin(sin)-Math.asin(sin/1.5));
+          const offset=bend*(.8+.52*Math.sqrt(1-sin*sin))/len;
+          sx=offset*dx*Math.sign(x);
+          sy=offset*dy*Math.sign(y);
+        }
+        data[k]=128-127*sx;
+        data[k+1]=128-127*sy;
+        data[k+3]=255;
+      }
+    }
+    ctx.putImageData(image,0,0);
+    const filter=document.createElementNS(NS,'filter');
+    filter.id='glassLens'+(++serial);
+    filter.setAttribute('color-interpolation-filters','sRGB');
+    filter.innerHTML='<feImage preserveAspectRatio="none" result="map"/><feDisplacementMap in="SourceGraphic" in2="map" xChannelSelector="R" yChannelSelector="G"/>';
+    filter.setAttribute('filterUnits','userSpaceOnUse');
+    for(const node of [filter,filter.firstElementChild]){
+      for(const [k,v] of Object.entries({x:0,y:0,width:w,height:h}))node.setAttribute(k,v);
+    }
+    filter.firstElementChild.setAttribute('href',canvas.toDataURL());
+    defs.append(filter);
+    return {filter,edge};
+  }
+  function render(){
+    frame=0;
+    const amount=opticsSupported()?Math.min(100,Math.max(0,Number(state.refraction??62)||0)):0;
+    const nodes=amount?Array.from(document.querySelectorAll(targets)):[];
+    const next=new Set(nodes),used=new Set();
+    for(const el of watched){
+      if(next.has(el))continue;
+      resize.unobserve(el);watched.delete(el);el.style.removeProperty('--optic-filter');
+    }
+    const items=nodes.map(el=>{
+      const w=el.offsetWidth,h=el.offsetHeight;
+      const r=Math.round(Math.min(w/2,h/2,parseFloat(getComputedStyle(el).borderTopLeftRadius)||0));
+      return {el,w,h,r};
+    });
+    for(const {el,w,h,r} of items){
+      if(!watched.has(el)){resize.observe(el);watched.add(el)}
+      if(r<2||w<8||h<8){el.style.removeProperty('--optic-filter');continue}
+      const key=[w,h,r].join('-');
+      if(!cache.has(key)){
+        // 隐私设置可能禁用画布导出，保留原有玻璃和文字。
+        try{cache.set(key,makeLens(w,h,r))}
+        catch{lensUnavailable=true; schedule();return}
+      }
+      const {filter,edge}=cache.get(key);
+      used.add(key);
+      const scale=(amount/100*edge*2.4).toFixed(2);
+      const map=filter.lastElementChild;
+      if(map.getAttribute('scale')!==scale)map.setAttribute('scale',scale);
+      const ref='url("#'+filter.id+'")';
+      if(el.style.getPropertyValue('--optic-filter')!==ref)el.style.setProperty('--optic-filter',ref);
+    }
+    for(const [key,lens] of cache){
+      if(!used.has(key)){lens.filter.remove();cache.delete(key)}
+    }
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(render)}
+  return function syncOptics(){
+    if(!defs){
+      if(!canRefract)return;
+      defs=document.createElementNS(NS,'svg');
+      defs.setAttribute('aria-hidden','true');defs.style.cssText='position:absolute;top:0;left:0;width:0;height:0;pointer-events:none;overflow:hidden';
+      document.body.append(defs);
+      resize=new ResizeObserver(schedule);
+      changed=new MutationObserver(schedule);
+      for(const node of document.querySelectorAll('#grid,#modalRoot'))changed.observe(node,{childList:true,subtree:true});
+      reducedGlass.addEventListener('change',schedule);
+    }
+    schedule();
+  };
+})();
 function renderAll(){
+  normalizePersonalization();
+  applyGlass();applyHome();
   if(!THEMES.some(t=>t.id===state.theme))state.theme='milk';
   if(!LAYOUTS.some(l=>l.id===state.layout))state.layout='standard';
   if(!SCENES.some(s=>s.id===state.scene))state.scene='waves';
@@ -5633,6 +6313,7 @@ function init(){
   renderAll();
   bindSearch();
   bindMascot();
+  watchHighlights();
   $('#sceneBtn').onclick=()=>openSettings('background');
   $('#settingsBtn').onclick=()=>openSettings();
   $('#quickAdd').onclick=openShortcutNewModal;
